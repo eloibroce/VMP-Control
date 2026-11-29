@@ -10,7 +10,8 @@ const assegurancaMotor = infraccions.find(fitxa => fitxa.title === 'Assegurança
 const fitxesTecniques = infraccions.filter(fitxa => fitxa.title.startsWith('Requisits tècnics'));
 const temesOperatius = [
   {
-    termes: /\b(assegurances?|seguros?|polissa|poliza)\b/,
+    id: 'asseguranca',
+    termes: /\b(asseguranc[ae]s?|seguros?|polisses?|polizas?)\b/,
     titol: 'Manca d’assegurança',
     text: [
       'VPL: si circula sense assegurança en vigor, comproveu que disposi de certificat de circulació, inscripció al registre i etiqueta identificativa. Han de concórrer els tres requisits. Si en falta algun, el SCT indica que no escau denunciar per aquesta manca d’assegurança. Si algun és desconegut, cal verificar-lo. Import del catàleg: ' + euros(assegurancaVpl.amount) + '.',
@@ -22,6 +23,7 @@ const temesOperatius = [
   },
   {
     termes: /\b(incompliments? tecnics?|infraccions? tecniques?|requisits? tecnics?|infracciones? tecnicas?|deficiencias? tecnicas?|manipulat|manipulado|modificacio estructural|pota de cabra|caballete|timbre|ruedas|rodes)\b/,
+    id: 'tecnica',
     titol: 'Deficiències tècniques',
     text: [
       'El SCT dona com a exemples la manca de dispositiu sonor o de pota de cabra (lleu), les deficiències de l’enllumenat o les rodes (greu) i la manipulació per augmentar la velocitat o la modificació estructural amb afectació greu de la seguretat viària (molt greu).',
@@ -87,7 +89,7 @@ function mostraRespostaOperativa(resposta, tipusVia) {
   conversaOperativa.append(bloc);
 }
 
-function enviaPreguntaOperativa(text) {
+function enviaPreguntaOperativa(text, respostaDirecta) {
   const pregunta = text.trim();
   if (!pregunta) return;
   preguntaOperativa.value = '';
@@ -95,7 +97,7 @@ function enviaPreguntaOperativa(text) {
   missatge.className = 'pregunta-operativa';
   conversaOperativa.append(missatge);
 
-  let respostesDocumentals = cercaOperativa(pregunta);
+  let respostesDocumentals = respostaDirecta || cercaOperativa(pregunta);
   if (!respostesDocumentals.length && /^(i |y )?(es pot immobilitzar|se puede inmovilizar|quin import|que importe|cuanto es la multa|quina multa)$/.test(normalitza(pregunta))) {
     respostesDocumentals = darreraConsulta;
   }
@@ -117,8 +119,13 @@ formulariOperatiu.addEventListener('submit', event => {
   event.preventDefault();
   enviaPreguntaOperativa(preguntaOperativa.value);
 });
-for (const exemple of document.querySelectorAll('#exemples-operatius button')) {
-  exemple.addEventListener('click', () => enviaPreguntaOperativa(exemple.textContent));
+const respostesRapides = {
+  asseguranca: [temesOperatius.find(tema => tema.id === 'asseguranca')],
+  casc: [{ fitxes: [infraccions.find(fitxa => fitxa.title === 'Casc de protecció')] }],
+  tecnica: [temesOperatius.find(tema => tema.id === 'tecnica')]
+};
+for (const exemple of document.querySelectorAll('#exemples-operatius [data-consulta]')) {
+  exemple.addEventListener('click', () => enviaPreguntaOperativa(exemple.textContent, respostesRapides[exemple.dataset.consulta]));
 }
 document.querySelector('#reinicia-operativa').addEventListener('click', () => {
   conversaOperativa.replaceChildren();

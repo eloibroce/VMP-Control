@@ -1,4 +1,4 @@
-const CACHE = 'vmp-control-2026-11-29-consulta-operativa';
+const CACHE = 'vmp-control-2026-11-29-respostes-rapides';
 const FITXERS = [
   './', './index.html', './estils.css', './infraccions.js', './app.js',
   './Guia_VMP_visual_v6.pdf', './Guia_operativa_VMP_SCT_2026.pdf',
