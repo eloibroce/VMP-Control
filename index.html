@@ -13,6 +13,7 @@
   <script defer src="app.js"></script>
   <script defer src="certificats-dgt.js"></script>
   <script defer src="cercador-dgt.js"></script>
+  <script defer src="consulta-operativa.js"></script>
 </head>
 <body>
   <header>
@@ -30,6 +31,7 @@
       <button type="button" aria-pressed="true" aria-controls="app" data-eina="app">Assistent</button>
       <button type="button" aria-pressed="false" aria-controls="cercador" data-eina="cercador">Cercador d’infraccions</button>
       <button type="button" aria-pressed="false" aria-controls="documentacio" data-eina="documentacio">Documentació</button>
+      <button type="button" aria-pressed="false" aria-controls="consulta-operativa" data-eina="consulta-operativa">Consulta operativa</button>
     </nav>
     <section id="app" aria-labelledby="titol-assistent"></section>
     <section id="cercador" hidden aria-labelledby="titol-cercador">
@@ -95,6 +97,22 @@
         <li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-2140">RD 52/2026 (Reglament general de vehicles)</a></li>
         <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2004-18911">RDL 8/2004</a> · <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2025-15424">Llei 5/2025</a></li>
       </ul>
+    </section>
+    <section id="consulta-operativa" hidden aria-labelledby="titol-consulta-operativa">
+      <h2 id="titol-consulta-operativa">Consulta operativa</h2>
+      <p>Respostes documentals sobre VMP, disponibles sense connexió. Escriviu la pregunta en català o castellà, sense dades personals.</p>
+      <div id="exemples-operatius">
+        <button type="button">Quan es pot denunciar per manca d’assegurança?</button>
+        <button type="button">Es pot immobilitzar un VMP per manca de casc?</button>
+        <button type="button">Quins incompliments tècnics hi ha?</button>
+      </div>
+      <div id="conversa-operativa" role="log" aria-label="Conversa" aria-live="polite"></div>
+      <form id="formulari-operatiu">
+        <label for="pregunta-operativa">Pregunta</label>
+        <input id="pregunta-operativa" type="text" maxlength="300" autocomplete="off" required>
+        <button type="submit">Envia</button>
+        <button type="button" id="reinicia-operativa">Esborra la conversa</button>
+      </form>
     </section>
     <footer>
       <p>Projecte independent i no oficial · Eloy Lucas, Policia Local de Catalunya</p>

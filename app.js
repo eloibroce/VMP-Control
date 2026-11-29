@@ -315,7 +315,7 @@ const via = document.querySelector('#via');
 const fitxes = document.querySelector('#fitxes');
 const recompte = document.querySelector('#recompte');
 const botonsEines = document.querySelectorAll('[data-eina]');
-const panells = [assistent, document.querySelector('#cercador'), document.querySelector('#documentacio')];
+const panells = [assistent, document.querySelector('#cercador'), document.querySelector('#documentacio'), document.querySelector('#consulta-operativa')];
 
 function mostraEina(id) {
   for (const panell of panells) panell.hidden = panell.id !== id;
@@ -337,14 +337,14 @@ const indexInfraccions = infraccions.map(fitxa => ({
 const nivells = { L: 'Lleu', G: 'Greu', MG: 'Molt greu' };
 const euros = (quantia) => new Intl.NumberFormat('ca-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(quantia);
 
-function tramitacio(fitxa) {
+function tramitacio(fitxa, tipusVia = via.value) {
   if (fitxa.law === 'RGV' || fitxa.law === 'Assegurança') {
     return ['Servei Català de Trànsit', 'Circuit SCT. Confirmeu el model o canal de denúncia del cos.'];
   }
-  if (via.value === 'urbana') {
+  if (tipusVia === 'urbana') {
     return ['Ajuntament, amb caràcter general', 'Butlleta o circuit municipal. Reviseu convenis i ordenança vigent.'];
   }
-  if (via.value === 'interurbana') {
+  if (tipusVia === 'interurbana') {
     return ['Servei Català de Trànsit, amb caràcter general', 'Butlleta o circuit SCT, segons el tipus de via i el procediment del cos.'];
   }
   return ['Ajuntament en via urbana municipal. SCT en interurbana o travessera, amb caràcter general.', 'Seleccioneu el tipus de via per orientar la tramitació.'];
@@ -403,12 +403,12 @@ function textMesura(text) {
   return avis;
 }
 
-function creaFitxa(fitxa) {
+function creaFitxa(fitxa, tipusVia) {
   const targeta = element('article');
   targeta.className = 'fitxa';
   targeta.append(element('h3', fitxa.title), element('p', fitxa.literal));
 
-  const [competencia, butlleta] = tramitacio(fitxa);
+  const [competencia, butlleta] = tramitacio(fitxa, tipusVia);
   const quantia = fitxa.amount === null ? 'Segons el barem d’alcoholèmia' : euros(fitxa.amount) + ' (' + euros(fitxa.reduced) + ' amb reducció)';
   const dades = [
     ['Referència del catàleg', fitxa.code],

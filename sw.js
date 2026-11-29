@@ -1,13 +1,13 @@
-const CACHE = 'vmp-control-2026-11-29-infraccions-tecniques';
+const CACHE = 'vmp-control-2026-11-29-consulta-operativa';
 const FITXERS = [
   './', './index.html', './estils.css', './infraccions.js', './app.js',
   './Guia_VMP_visual_v6.pdf', './Guia_operativa_VMP_SCT_2026.pdf',
   './escut-vmp.png', './icona-32.png', './icona-180.png', './icona-192.png',
-  './icona-512.png', './manifest.webmanifest', './certificats-dgt.js', './cercador-dgt.js'
+  './icona-512.png', './manifest.webmanifest', './certificats-dgt.js', './cercador-dgt.js', './consulta-operativa.js'
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FITXERS)));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FITXERS.map(fitxer => new Request(new URL(fitxer, self.registration.scope), { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', event => {

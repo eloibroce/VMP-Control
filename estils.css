@@ -78,3 +78,9 @@ a { color: var(--enllac); }
 
 .taula-tecnica { max-height: none; }
 .taula-tecnica th, .taula-tecnica td { vertical-align: top; overflow-wrap: anywhere; }
+
+#exemples-operatius, #formulari-operatiu button { margin-block: 8px; }
+#exemples-operatius button, #formulari-operatiu button { margin-inline-end: 6px; }
+.pregunta-operativa { overflow-wrap: anywhere; margin: 16px 0 8px; padding: 12px; border-radius: 8px; background: var(--fons); }
+.resposta-operativa { margin-bottom: 16px; }
+.resposta-operativa h3 { margin-bottom: 8px; }
