@@ -1,13 +1,23 @@
 const assistent = document.querySelector('#app');
 const respostesBasiques = [['s', 'Sí'], ['n', 'No'], ['u', 'Sense comprovar']];
 let respostes = {};
+const historialAssistent = [];
 
 function reinicia() {
   respostes = {};
+  historialAssistent.length = 0;
+  identificaVmp();
+  assistent.append(boto('Bicicleta elèctrica o dubte sobre el pedaleig assistit', () => {
+    desaPas();
+    comprovaEpac();
+  }));
+}
+
+function comprovaEpac() {
   pregunta('epac', 'És una bicicleta de pedaleig assistit (EPAC)?', {
-    s: () => resultat('Bicicleta EPAC', [], ['Fora dels quatre grups.']),
+    s: () => resultat('Bicicleta EPAC', [], ['La bicicleta EPAC queda fora dels quatre grups d’aquest assistent. Consulteu el cercador per a infraccions de circulació aplicables a bicicletes.']),
     n: identificaVmp,
-    u: classificacioPendent
+    u: () => classificacioPendent('si compleix els requisits d’una bicicleta EPAC')
   }, 'Fins a 250 W nominals continus. L’assistència disminueix progressivament i es talla abans d’arribar a 25 km/h o quan es deixa de pedalejar.');
 }
 
@@ -17,6 +27,7 @@ function pregunta(clau, titol, seguent, ajuda, opcions = respostesBasiques) {
   if (ajuda) assistent.append(element('p', ajuda));
   for (const [valor, etiqueta] of opcions) {
     assistent.append(boto(etiqueta, () => {
+      desaPas();
       respostes[clau] = valor;
       if (typeof seguent === 'function') seguent(valor);
       else seguent[valor]();
@@ -30,7 +41,7 @@ function identificaVmp() {
   pregunta('vmp', 'Compleix la definició de VMP?', {
     s: massa,
     n: verificaReglament,
-    u: classificacioPendent
+    u: () => classificacioPendent('si compleix la definició de VMP')
   }, 'Una plaça, propulsió exclusivament elèctrica i velocitat de disseny de 6 a 25 km/h. Només pot dur seient si és autoequilibrat. Comproveu les exclusions.');
 }
 
@@ -40,9 +51,9 @@ function verificaReglament() {
     n: () => pregunta('rapidesa', 'Supera els 25 km/h per fabricació?', {
       s: () => grup(3, true),
       n: massa,
-      u: classificacioPendent
+      u: () => classificacioPendent('si supera els 25 km/h per construcció')
     }),
-    u: classificacioPendent
+    u: () => classificacioPendent('si el vehicle està inclòs en el Reglament (UE) 168/2013')
   }, 'Consulteu les exclusions de l’art. 2.2 i els criteris de classificació de l’annex I.');
   const criteris = element('details');
   criteris.className = 'criteri';
@@ -61,10 +72,10 @@ function massa() {
     s: () => pregunta('velocitat', 'La velocitat de fabricació supera els 14 km/h?', {
       s: () => grup(vmp ? 2 : 3, true),
       n: () => grup(vmp ? 1 : 3, false),
-      u: classificacioPendent
+      u: () => classificacioPendent('si la velocitat de fabricació supera els 14 km/h')
     }),
     n: () => grup(vmp ? 1 : 3, false),
-    u: classificacioPendent
+    u: () => classificacioPendent('si la massa en ordre de marxa supera els 25 kg')
   }, 'A ATEX, consulteu «Massa servei (kg) (G)». Si el vehicle no està inscrit, acrediteu-ne el pes.');
 }
 
@@ -77,7 +88,7 @@ function grup(numero, motor) {
       resultat('Grup 3 · No matriculable', fets, [
         'Comproveu la manca d’autorització de circulació.',
         'Segons el Comunicat SCT 7/2026, en aquest grup no escau denunciar la manca de permís de conducció ni l’incompliment dels requisits tècnics.',
-        ...(respostes.asseguranca === 'u' ? ['Assegurança sense comprovar.'] : [])
+        motiuAsseguranca(respostes, motor)
       ]);
     } else documents(0);
   });
@@ -90,8 +101,8 @@ const passosDocumentals = [
   ['registre', 'Està inscrit al Registre Nacional de Vehicles?'],
   ['placa', 'Disposa de la placa de marcatge del fabricant?'],
   ['etiqueta', 'Exhibeix l’etiqueta identificativa M?'],
-  ['tecnica', 'Hi ha un incompliment tècnic acreditat?', [
-    ['0', 'Cap'], ['lleu', 'Lleu'], ['greu', 'Greu'], ['molt greu', 'Molt greu'], ['u', 'Sense comprovar']
+  ['tecnica', 'Comproveu altres infraccions tècniques', [
+    ['0', 'Cap incompliment'], ['lleu', 'Lleu acreditat'], ['greu', 'Greu acreditat'], ['molt greu', 'Molt greu acreditat'], ['u', 'Sense comprovar']
   ]]
 ];
 
@@ -102,6 +113,61 @@ function documents(index) {
   }
   const [clau, titol, opcions] = passosDocumentals[index];
   pregunta(clau, titol, () => documents(index + 1), '', opcions);
+  if (clau === 'certificat') {
+    const cercaDgt = boto('Cerca el model a la DGT', () => obreCercaDgt(cercaDgt));
+    assistent.insertBefore(cercaDgt, assistent.querySelector('hr'));
+  }
+  if (clau === 'tecnica') {
+    assistent.insertBefore(guiaInfraccionsTecniques(), assistent.querySelector('button'));
+  }
+}
+
+function guiaInfraccionsTecniques() {
+  const exemples = [
+    ['lleu', 'Manca de dispositiu sonor o de pota de cabra.'],
+    ['greu', 'Sistema d’enllumenat absent o avariat, o rodes que incompleixen els requisits.'],
+    ['molt greu', 'Manipulació per augmentar la velocitat o modificació estructural que afecta greument la seguretat viària.']
+  ];
+  const guia = element('details');
+  guia.open = true;
+  guia.className = 'criteri';
+  const contenidor = element('div');
+  contenidor.className = 'taula-dgt taula-tecnica';
+  contenidor.tabIndex = 0;
+  contenidor.setAttribute('role', 'region');
+  contenidor.setAttribute('aria-label', 'Quadre d’infraccions tècniques');
+  const taula = element('table');
+  const cap = element('thead');
+  const titols = element('tr');
+  for (const titol of ['Exemples segons el SCT', 'Gravetat i import', 'Immobilització']) {
+    const cel = element('th', titol);
+    cel.scope = 'col';
+    titols.append(cel);
+  }
+  cap.append(titols);
+
+  const cos = element('tbody');
+  for (const [gravetat, exemple] of exemples) {
+    const fitxa = infraccions.find(infraccio => infraccio.title === 'Requisits tècnics · ' + gravetat);
+    const mesura = immobilitzacio(fitxa);
+    const fila = element('tr');
+    fila.append(
+      element('td', exemple),
+      element('td', nivells[fitxa.kind] + ' · ' + euros(fitxa.amount)),
+      element('td', mesura.potestativa ? mesura.text : 'La guia del SCT no la preveu per aquest fet per si sol.')
+    );
+    cos.append(fila);
+  }
+  taula.append(cap, cos);
+  contenidor.append(taula);
+  guia.append(
+    element('summary', 'Veure infraccions tècniques i immobilització'),
+    contenidor,
+    element('p', 'Exemples del Comunicat SCT 7/2026 i de la Guia operativa VMP. Art. 22 bis.2 i annex XXI del RGV. Descriviu la deficiència concreta i valoreu el risc acreditat abans de seleccionar la gravetat.'),
+    element('p', 'Una avaria del sistema d’enllumenat és una deficiència tècnica. Circular sense encendre un enllumenat que funciona és un fet de circulació que podeu consultar al Cercador d’infraccions.'),
+    element('p', 'Si el defecte afecta la classificació del vehicle, torneu enrere i comproveu-la abans de tancar el resultat.')
+  );
+  return guia;
 }
 
 function resultatDocumental() {
@@ -111,6 +177,11 @@ function resultatDocumental() {
   const mancaCertificat = r.certificat === 'n' && (r.antic === 'n' || r.termini === 's');
 
   if (mancaCertificat) fets.push('Certificat de circulació');
+  else if (r.certificat === 'n' && r.antic === 's' && r.termini === 'n') {
+    avisos.push('Certificat: s’aplica el règim transitori fins al 22/01/2027 inclòs perquè es va comercialitzar abans del 22/01/2024.');
+  } else if (r.certificat === 'n' && (r.antic === 'u' || r.termini === 'u')) {
+    avisos.push('Certificat: confirmeu la data de comercialització i la data de la intervenció per determinar si és exigible.');
+  }
   if (r.registre === 'n') {
     if (mancaCertificat && r.antic === 'n') avisos.push('Es prioritza la manca de certificat davant la manca d’inscripció.');
     else if (r.certificat === 'n' && r.antic === 'u') avisos.push('Abans de tramitar la manca d’inscripció, confirmeu la data de comercialització i la compatibilitat amb la manca de certificat.');
@@ -122,11 +193,33 @@ function resultatDocumental() {
   if (r.asseguranca === 'n' && r.grup === 1 && r.certificat === 's' && r.registre === 's' && r.etiqueta === 's') {
     fets.push('Assegurança del vehicle personal lleuger (VPL)');
   }
+  avisos.push(motiuAsseguranca(r, r.grup === 2));
+  if (r.placa === 'n' && r.certificat !== 's') avisos.push('Placa del fabricant: aquesta consulta no proposa una denúncia separada si no s’ha acreditat el certificat.');
+  if (r.etiqueta === 'n' && r.registre !== 's') avisos.push('Etiqueta M: aquesta consulta no proposa una denúncia separada si no s’ha acreditat la inscripció.');
+  const pendents = passosDocumentals.filter(([clau]) => r[clau] === 'u').map(([, titol]) => titol);
+  if (pendents.length) avisos.push('Comprovacions pendents: ' + pendents.join(' '));
   if (['lleu', 'greu', 'molt greu'].includes(r.tecnica)) fets.push('Requisits tècnics · ' + r.tecnica);
   if (Object.values(r).includes('u')) avisos.push('Hi ha requisits sense comprovar. El resultat és incomplet.');
-  avisos.push('Criteri documental del SCT: titular inscrit o, si el VMP no consta inscrit, conductor. Si el responsable és menor, comproveu la responsabilitat solidària de la multa (art. 82 LSV).');
+  avisos.push('Criteri documental del SCT: titular inscrit o, si el VMP no consta inscrit, conductor.');
   avisos.push('Confirmeu la data exacta de comercialització i la tramitació quan coincideixin incompliments d’identificació.');
   resultat(r.grup === 1 ? 'Grup 1 · VPL' : 'Grup 2 · VMP considerat vehicle de motor', fets, avisos);
+}
+
+function motiuAsseguranca(r, motor) {
+  if (r.grup === 3 && !motor) {
+    return 'Assegurança: segons la classificació obtinguda, no té la consideració de vehicle de motor a efectes de l’assegurança i no es proposa aquesta denúncia.';
+  }
+  if (r.asseguranca === 's') return 'Assegurança: consta en vigor.';
+  if (r.asseguranca === 'u') return 'Assegurança: pendent de confirmar si hi ha una pòlissa en vigor.';
+  if (motor) {
+    return 'Assegurança: consta que no està en vigor i el vehicle es considera de motor a aquests efectes. El certificat i la inscripció no condicionen aquesta denúncia.';
+  }
+  const requisits = [['certificat', 'certificat de circulació'], ['registre', 'inscripció al registre'], ['etiqueta', 'etiqueta identificativa']];
+  const absents = requisits.filter(([clau]) => r[clau] === 'n').map(([, nom]) => nom);
+  const pendents = requisits.filter(([clau]) => r[clau] === 'u').map(([, nom]) => nom);
+  if (absents.length) return 'Assegurança: no es proposa la denúncia perquè al VPL li manca ' + absents.join(', ') + '.';
+  if (pendents.length) return 'Assegurança: abans de determinar si es pot denunciar, falta comprovar ' + pendents.join(', ') + '.';
+  return 'Assegurança: consta que no està en vigor i el VPL disposa de certificat, inscripció i etiqueta.';
 }
 
 function matriculable() {
@@ -142,9 +235,11 @@ function matriculable() {
   ));
 }
 
-function classificacioPendent() {
-  resultat('Classificació pendent', [], ['Verifiqueu les dades tècniques abans de determinar les possibles infraccions.']);
+function classificacioPendent(dada) {
+  resultat('Classificació pendent', [], ['Falta verificar ' + dada + ' abans de determinar les possibles infraccions.']);
 }
+
+const avisMenors = 'Comproveu si la persona responsable de la infracció és menor de 18 anys. Si ho és, feu constar a la butlleta les dades identificatives del pare o mare, tutor, acollidor o guardador legal o de fet que correspongui. Respon solidàriament de la multa segons l’ordre previst a l’art. 82.1.b LSV. Utilitzeu el camp d’observacions si així ho indica el vostre circuit de tramitació.';
 
 function resultat(titol, fets, avisos) {
   assistent.replaceChildren(encapcalament(titol), element('h3', 'Possibles denúncies'));
@@ -166,7 +261,7 @@ function resultat(titol, fets, avisos) {
       if (mesura?.potestativa) fila.append(textMesura(mesura.text));
       llista.append(fila);
     }
-    assistent.append(llista);
+    assistent.append(llista, element('h3', 'Comprovació de minoria d’edat'), element('p', avisMenors));
   } else {
     assistent.append(element('p', 'Cap infracció determinada en aquesta consulta.'));
   }
@@ -198,8 +293,21 @@ function encapcalament(titol) {
   return node;
 }
 
+function desaPas() {
+  historialAssistent.push({ contingut: [...assistent.childNodes], respostes: { ...respostes } });
+}
+
+function tornaEnrere() {
+  const pas = historialAssistent.pop();
+  respostes = pas.respostes;
+  assistent.replaceChildren(...pas.contingut);
+  assistent.firstElementChild.focus();
+}
+
 function afegeixReinici() {
-  assistent.append(element('hr'), boto('Reinicia', reinicia));
+  assistent.append(element('hr'));
+  if (historialAssistent.length) assistent.append(boto('Enrere', tornaEnrere));
+  assistent.append(boto('Reinicia', reinicia));
 }
 
 const consulta = document.querySelector('#consulta');
@@ -249,7 +357,7 @@ function responsable(fitxa) {
       ? 'Comproveu qui és titular i a qui és imputable el fet (art. 82 LSV i criteri SCT).'
       : 'Titular inscrit o, si el VMP no consta inscrit, conductor, segons el Comunicat SCT 7/2026.';
   }
-  return 'Conductor. Si és menor d’edat, comproveu la responsabilitat solidària de la multa (art. 82 LSV).';
+  return 'Conductor.';
 }
 
 const mancaAsseguranca = 'Potestativa en la intervenció (art. 104.1.e i 104.4 LSV). Apliqueu també el règim de dipòsit o precinte de l’art. 3 del RDL 8/2004 quan correspongui.';
@@ -317,7 +425,7 @@ function creaFitxa(fitxa) {
     fila.append(element('dt', clau), element('dd', valor));
     detalls.append(fila);
   }
-  targeta.append(detalls);
+  targeta.append(detalls, element('p', avisMenors));
   if (fitxa.note) targeta.append(element('p', fitxa.note));
   const mesura = immobilitzacio(fitxa);
   if (mesura) targeta.append(textMesura(mesura.text));

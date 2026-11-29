@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="estils.css">
   <script defer src="infraccions.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="certificats-dgt.js"></script>
+  <script defer src="cercador-dgt.js"></script>
 </head>
 <body>
   <header>
@@ -65,6 +67,24 @@
           <li><a href="Guia_VMP_visual_v6.pdf" target="_blank" rel="noopener">Obre la guia visual (PDF)</a></li>
           <li><a href="Guia_VMP_visual_v6.pdf" download>Descarrega la guia visual (PDF)</a></li>
         </ul>
+      </article>
+      <article class="fitxa">
+        <h3>Marques i models de VMP certificats</h3>
+        <p>Còpia del llistat de la DGT consultada el 29/11/2026. Comproveu la versió exacta i el número de certificat que figura al marcatge del vehicle.</p>
+        <p><a href="https://www.dgt.es/nuestros-servicios/tu-vehiculo/vehiculos-de-movilidad-personal-vmp/#64519cfe-8541-11ea-bb32-005056a48f82-01967__1_">Consulta el llistat oficial actualitzat de la DGT</a></p>
+        <details id="llistat-dgt">
+          <summary>Cerca al llistat disponible sense connexió</summary>
+          <button id="torna-assistent-dgt" type="button" hidden>Torna a la pregunta del certificat</button>
+          <label for="consulta-dgt">Marca, model o número de certificat</label>
+          <input id="consulta-dgt" type="search" placeholder="P. ex. Xiaomi, AES025 o A1158" autocomplete="off">
+          <p id="recompte-dgt" role="status"></p>
+          <div id="resultats-dgt" class="taula-dgt" role="region" aria-label="Resultats de la cerca" tabindex="0" hidden>
+            <table>
+              <thead><tr><th scope="col">Marca</th><th scope="col">Model i versió</th><th scope="col">Certificat</th><th scope="col">Ús</th></tr></thead>
+              <tbody id="files-dgt"></tbody>
+            </table>
+          </div>
+        </details>
       </article>
       <h3>Normativa i referències</h3>
       <ul>
