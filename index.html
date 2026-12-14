@@ -8,12 +8,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icona-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icona-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="estils.css?v=19">
+  <link rel="stylesheet" href="estils.css?v=22">
   <script defer src="infraccions.js"></script>
-  <script defer src="app.js?v=21"></script>
+  <script defer src="app.js?v=22"></script>
   <script defer src="certificats-dgt.js"></script>
   <script defer src="cercador-dgt.js"></script>
-  <script defer src="consulta-operativa.js?v=21"></script>
+  <script defer src="consulta-operativa.js?v=22"></script>
 </head>
 <body>
   <header>
@@ -27,7 +27,7 @@
     </div>
   </header>
   <main class="contenidor">
-    <p class="versio-visible">Versió visual 21 · 14/12/2026</p>
+    <p class="versio-visible">Versió visual 22 · 14/12/2026</p>
     <nav aria-label="Eines">
       <button type="button" aria-pressed="true" aria-controls="app" data-eina="app">Assistent</button>
       <button type="button" aria-pressed="false" aria-controls="cercador" data-eina="cercador">Cercador d’infraccions</button>
@@ -103,11 +103,7 @@
     <section id="consulta-operativa" hidden aria-labelledby="titol-consulta-operativa">
       <h2 id="titol-consulta-operativa">Consulta operativa</h2>
       <p>Respostes documentals sobre VMP, disponibles sense connexió. Escriviu la pregunta en català o castellà.</p>
-      <div id="exemples-operatius">
-        <button type="button" data-consulta="asseguranca">Quan es pot denunciar per manca d’assegurança?</button>
-        <button type="button" data-consulta="casc">Es pot immobilitzar un VMP per manca de casc?</button>
-        <button type="button" data-consulta="tecnica">Quins incompliments tècnics hi ha?</button>
-      </div>
+      <div id="exemples-operatius"><h3>Preguntes freqüents</h3><p>Selecciona una pregunta per consultar la resposta directament.</p><details class="faq-operativa" open><summary>Documentació i assegurança</summary><button type="button" data-consulta="registre">Com comprovo si està inscrit?</button><button type="button" data-consulta="certificat">Quan és obligatori el certificat?</button><button type="button" data-consulta="etiqueta">Quina diferència hi ha entre la placa i l’etiqueta M?</button><button type="button" data-consulta="asseguranca">Quan es pot denunciar per manca d’assegurança?</button><button type="button" data-consulta="incompatibilitats">Quines denúncies documentals són incompatibles?</button></details><details class="faq-operativa"><summary>Classificació del vehicle</summary><button type="button" data-consulta="classificacio">Quina diferència hi ha entre els grups 1 i 2?</button><button type="button" data-consulta="categoria">Quan és un vehicle matriculable?</button><button type="button" data-consulta="pedals">Què és una bicicleta EPAC?</button><button type="button" data-consulta="seient">Pot portar seient?</button><button type="button" data-consulta="permis">Cal permís de conduir? Es perden punts?</button></details><details class="faq-operativa"><summary>Actuació policial</summary><button type="button" data-consulta="immobilitzacio">Quan es pot immobilitzar?</button><button type="button" data-consulta="casc">Es pot immobilitzar per manca de casc?</button><button type="button" data-consulta="tecnica">Quins incompliments tècnics hi ha?</button><button type="button" data-consulta="menors">Qui respon si el conductor és menor?</button><button type="button" data-consulta="tramitacio">Qui tramita la denúncia: SCT o ajuntament?</button></details><details class="faq-operativa"><summary>Circulació</summary><button type="button" data-consulta="">Quina sanció té circular en sentit contrari?</button><button type="button" data-consulta="">Quina sanció té utilitzar el mòbil?</button><button type="button" data-consulta="">Quina sanció té circular per la vorera?</button><button type="button" data-consulta="">Quina sanció té portar auriculars?</button><button type="button" data-consulta="">Quina sanció té portar passatgers?</button><button type="button" data-consulta="">Quina sanció té saltar-se un semàfor vermell?</button><button type="button" data-consulta="">Quina sanció té circular sota els efectes de l’alcohol?</button><button type="button" data-consulta="">Quina sanció té circular sota els efectes de drogues?</button></details></div>
       <div id="conversa-operativa" role="log" aria-label="Conversa" aria-live="polite"></div>
       <form id="formulari-operatiu">
         <label for="pregunta-operativa">Pregunta</label>
