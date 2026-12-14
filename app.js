@@ -6,7 +6,18 @@ const historialAssistent = [];
 function reinicia() {
   respostes = {};
   historialAssistent.length = 0;
-  iniciVisual();
+  portadaVisual();
+}
+
+function portadaVisual() {
+  assistent.replaceChildren(encapcalament('Què necessites consultar?'));
+  const intro=element('p','Assistència en servei · Identifica el vehicle i comprova les possibles infraccions.'); assistent.append(intro);
+  const hero=element('div'); hero.className='portada-control';
+  hero.append(element('h3','Inicia una intervenció'),element('p','Control guiat, pas a pas, amb ajudes visuals.'),dibuixVehicle('patinet'),boto('INICIA EL CONTROL →',()=>{desaPas();iniciVisual();})); assistent.append(hero);
+  const eines=element('div'); eines.className='portada-eines';
+  for(const [nom,id,desc] of [['Cercador d’infraccions','cercador','Articles, imports i codificats'],['Consulta operativa','consulta-operativa','Resol dubtes durant el servei'],['Guia i normativa','documentacio','Documents i fonts oficials'],['Identificació visual','visual','Tipus de vehicles']]) {
+    const b=boto(nom,()=>{if(id==='visual'){desaPas();iniciVisual();}else mostraEina(id);}); b.append(element('small',desc)); eines.append(b);
+  } assistent.append(eines);
 }
 
 function iniciVisual() {
@@ -16,6 +27,7 @@ function iniciVisual() {
     const b=boto(nom,()=>{desaPas(); tipus==='bici'?comprovaEpac():identificaVmp();}); b.prepend(dibuixVehicle(tipus)); graella.append(b);
   }
   assistent.append(graella);
+  assistent.append(boto('Torna a l’inici', reinicia));
   assistent.append(boto('Bicicleta elèctrica o dubte sobre el pedaleig assistit', () => {
     desaPas();
     comprovaEpac();
