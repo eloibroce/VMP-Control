@@ -53,7 +53,7 @@ function identificaTecnicament(){
   pregunta('pedals','Té pedals funcionals?',{s:comprovaEpac,n:comprovaSeient,u:()=>classificacioPendent('si té pedals funcionals')},'Comprova si els pedals permeten propulsar el vehicle.');
 }
 function comprovaSeient(){
-  pregunta('seient','Té seient?',{s:()=>pregunta('autoequilibri','És autoequilibrat?',{s:comprovaPropulsio,n:()=>{respostes.vmp='n';verificaReglament();},u:()=>classificacioPendent('si és autoequilibrat')}),n:comprovaPropulsio,u:()=>classificacioPendent('si té seient')});
+  pregunta('seient','Té seient?',{s:()=>pregunta('autoequilibri','És autoequilibrat?',{s:comprovaPropulsio,n:()=>{respostes.vmp='n';verificaReglament();},u:()=>classificacioPendent('si és autoequilibrat')},'Un vehicle autoequilibrat manté activament l’equilibri mitjançant sensors i el control electrònic dels motors. Exemples: Segway, hoverboard o monocicle elèctric autoequilibrat. Un patinet convencional amb seient i dues rodes en línia no disposa habitualment d’aquest sistema. Comprova la fitxa tècnica o el manual del fabricant: ha d’indicar un sistema d’autoequilibri (self-balancing). No ho dedueixis només de l’aspecte, ni facis proves de conducció. Si no ho pots acreditar, selecciona Sense comprovar.'),n:comprovaPropulsio,u:()=>classificacioPendent('si té seient')});
 }
 function comprovaPropulsio(){
   pregunta('electric','La propulsió és exclusivament elèctrica?',{s:()=>pregunta('places','Està dissenyat per a una sola plaça?',{s:comprovaRang,n:()=>{respostes.vmp='n';verificaReglament();},u:()=>classificacioPendent('el nombre de places')}),n:()=>{respostes.vmp='n';verificaReglament();},u:()=>classificacioPendent('el tipus de propulsió')});
