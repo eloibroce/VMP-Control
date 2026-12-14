@@ -102,7 +102,7 @@ function pregunta(clau, titol, seguent, ajuda, opcions = respostesBasiques) {
   const haviaFocus = assistent.contains(document.activeElement);
   assistent.replaceChildren(encapcalament(titol));
   if (ajuda) assistent.append(element('p', ajuda));
-  const visual=clau==='asseguranca'?null:ajudaVisual(clau); if(visual) assistent.append(visual);
+  const visual=['asseguranca','massa','vmp'].includes(clau)?null:ajudaVisual(clau); if(visual) assistent.append(visual);
   const pas=element('p','COMPROVACIÓ '+(historialAssistent.length+1)); pas.className='pas-visual'; assistent.prepend(pas);
   for (const [valor, etiqueta] of opcions) {
     const resposta=boto(etiqueta, () => {
@@ -155,7 +155,7 @@ function massa() {
     }),
     n: () => grup(vmp ? 1 : 3, false),
     u: () => classificacioPendent('si la massa en ordre de marxa supera els 25 kg')
-  }, 'A ATEX, consulteu «Massa servei (kg) (G)». Un valor de zero o absent no acredita que la massa sigui igual o inferior a 25 kg. Si el vehicle no està inscrit, acrediteu-ne el pes amb documentació fiable.');
+  });
 }
 
 function grup(numero, motor) {
