@@ -8,7 +8,11 @@ const infraccions = [
     "kind": "MG",
     "amount": 1000,
     "reduced": 500,
-    "page": 5
+    "page": 5,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Alcoholèmia en menors",
@@ -20,7 +24,13 @@ const infraccions = [
     "amount": null,
     "reduced": null,
     "page": 5,
-    "note": "Consulteu el barem de menors del catàleg (pàg. 37). En VMP, sense pèrdua de punts."
+    "note": "Consulteu el barem de menors del catàleg (pàg. 37). En VMP, sense pèrdua de punts.",
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   {
     "title": "Negativa a la prova de drogues",
@@ -31,7 +41,11 @@ const infraccions = [
     "kind": "MG",
     "amount": 1000,
     "reduced": 500,
-    "page": 5
+    "page": 5,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Conducció negligent",
@@ -42,7 +56,11 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": 7
+    "page": 7,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Conducció temerària",
@@ -53,7 +71,11 @@ const infraccions = [
     "kind": "MG",
     "amount": 500,
     "reduced": 250,
-    "page": 7
+    "page": 7,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Excés d’ocupants",
@@ -66,7 +88,13 @@ const infraccions = [
     "reduced": 40,
     "page": 8,
     "note": "Entrada general per excés de places. En un VMP, documenteu les places i el nombre d’ocupants. Reviseu l’ordenança aplicable i el criteri de tipificació abans de seleccionar el fet.",
-    "keywords": "dues persones doble passatger acompanyant"
+    "keywords": "dues persones doble passatger acompanyant",
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   {
     "title": "Auriculars",
@@ -78,7 +106,11 @@ const infraccions = [
     "amount": 200,
     "reduced": 100,
     "page": 10,
-    "keywords": "auriculars cascos música orelleres"
+    "keywords": "auriculars cascos música orelleres",
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Telèfon mòbil",
@@ -90,7 +122,11 @@ const infraccions = [
     "amount": 200,
     "reduced": 100,
     "page": 10,
-    "keywords": "mòbil mobil telèfon whatsapp pantalla gps navegador"
+    "keywords": "mòbil mobil telèfon whatsapp pantalla gps navegador",
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Alcoholèmia",
@@ -102,7 +138,13 @@ const infraccions = [
     "amount": null,
     "reduced": null,
     "page": 10,
-    "note": "Consulteu el barem general del catàleg (pàg. 36). En VMP, sense pèrdua de punts."
+    "note": "Consulteu el barem general del catàleg (pàg. 36). En VMP, sense pèrdua de punts.",
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   {
     "title": "Negativa a la prova d’alcoholèmia",
@@ -114,7 +156,13 @@ const infraccions = [
     "amount": 1000,
     "reduced": 500,
     "page": 11,
-    "note": "La fitxa del catàleg recull diversos supòsits. Per a VMP, sense pèrdua de punts."
+    "note": "La fitxa del catàleg recull diversos supòsits. Per a VMP, sense pèrdua de punts.",
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   {
     "title": "Via prohibida",
@@ -126,7 +174,11 @@ const infraccions = [
     "amount": 200,
     "reduced": 100,
     "page": 14,
-    "note": "Comproveu la classe de via i la senyalització. L’art. 38.4 preveu excepcions en vies interurbanes i túnels urbans quan es tracti d’una via ciclista o d’una via amb circulació de vehicles de motor prohibida, sempre que la senyalització ho permeti."
+    "note": "Comproveu la classe de via i la senyalització. L’art. 38.4 preveu excepcions en vies interurbanes i túnels urbans quan es tracti d’una via ciclista o d’una via amb circulació de vehicles de motor prohibida, sempre que la senyalització ho permeti.",
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Casc de protecció",
@@ -139,7 +191,11 @@ const infraccions = [
     "reduced": 100,
     "page": 28,
     "note": "Obligació reglamentària des de l’1/10/2026 (RD 518/2026).",
-    "keywords": "casc casc homologat casc certificat"
+    "keywords": "casc casc homologat casc certificat",
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Element lluminós o retroreflectant",
@@ -150,7 +206,11 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": 28
+    "page": 28,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Armilla reflectant en ús professional",
@@ -162,7 +222,13 @@ const infraccions = [
     "amount": 200,
     "reduced": 100,
     "page": 28,
-    "note": "Aplicable al conductor que desenvolupa la seva activitat professional amb el VMP."
+    "note": "Aplicable al conductor que desenvolupa la seva activitat professional amb el VMP.",
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   {
     "title": "Ordres dels agents",
@@ -173,7 +239,11 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": 31
+    "page": 31,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Semàfor vermell",
@@ -184,7 +254,11 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": 32
+    "page": 32,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "STOP vertical",
@@ -195,7 +269,11 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": 32
+    "page": 32,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Cediu el pas vertical",
@@ -206,7 +284,11 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": 32
+    "page": 32,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Cediu el pas horitzontal",
@@ -217,7 +299,11 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": 33
+    "page": 33,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "STOP horitzontal",
@@ -228,7 +314,11 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": 33
+    "page": 33,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Vorera",
@@ -241,7 +331,13 @@ const infraccions = [
     "reduced": 50,
     "page": 34,
     "note": "A la resta de zones de vianants, comproveu l’autorització per ordenança i la prioritat dels vianants.",
-    "keywords": "vorera voreres zona de vianants"
+    "keywords": "vorera voreres zona de vianants",
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   {
     "title": "Circulació pel carril dret",
@@ -253,7 +349,11 @@ const infraccions = [
     "amount": 80,
     "reduced": 40,
     "page": 34,
-    "note": "Es poden utilitzar altres carrils per canviar de direcció o per raons de seguretat (arts. 155.2 i 153.3 RGC)."
+    "note": "Es poden utilitzar altres carrils per canviar de direcció o per raons de seguretat (arts. 155.2 i 153.3 RGC).",
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Edat mínima",
@@ -265,7 +365,11 @@ const infraccions = [
     "amount": 200,
     "reduced": 100,
     "page": 34,
-    "keywords": "menor 15 anys"
+    "keywords": "menor 15 anys",
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Senyalització de maniobres amb el braç",
@@ -276,7 +380,11 @@ const infraccions = [
     "kind": "L",
     "amount": 80,
     "reduced": 40,
-    "page": 34
+    "page": 34,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Enllumenat del vehicle",
@@ -289,7 +397,11 @@ const infraccions = [
     "reduced": 100,
     "page": 34,
     "note": "El fet literal del catàleg es refereix a la nit. L’enllumenat diürn permanent de l’art. 155.5 RGC és exigible a partir de l’1/10/2027 (disposició transitòria tercera del RD 518/2026).",
-    "keywords": "llums llum il·luminació"
+    "keywords": "llums llum il·luminació",
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Autorització de circulació · vehicle no matriculable",
@@ -300,7 +412,10 @@ const infraccions = [
     "kind": "MG",
     "amount": 500,
     "reduced": 250,
-    "page": 39
+    "page": 39,
+    "groups": [
+      3
+    ]
   },
   {
     "title": "Autorització de circulació · vehicle matriculable",
@@ -311,7 +426,10 @@ const infraccions = [
     "kind": "MG",
     "amount": 500,
     "reduced": 250,
-    "page": 39
+    "page": 39,
+    "groups": [
+      4
+    ]
   },
   {
     "title": "Certificat de circulació",
@@ -323,7 +441,11 @@ const infraccions = [
     "amount": 200,
     "reduced": 100,
     "page": 41,
-    "note": "VMP comercialitzats a partir del 22/01/2024. Els anteriors poden circular sense certificat fins al 22/01/2027 inclòs. Si el VMP s’ha comercialitzat a partir del 22/01/2024 i també manca la inscripció, el SCT indica denunciar només el certificat."
+    "note": "VMP comercialitzats a partir del 22/01/2024. Els anteriors poden circular sense certificat fins al 22/01/2027 inclòs. Si el VMP s’ha comercialitzat a partir del 22/01/2024 i també manca la inscripció, el SCT indica denunciar només el certificat.",
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Etiqueta identificativa o placa del fabricant",
@@ -336,7 +458,11 @@ const infraccions = [
     "reduced": 40,
     "page": 41,
     "note": "Concreteu si manca l’etiqueta o la placa. El SCT indica prioritzar el certificat davant la manca de placa i la inscripció davant la manca d’etiqueta quan els supòsits coincideixen.",
-    "keywords": "matrícula placa etiqueta M"
+    "keywords": "matrícula placa etiqueta M",
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Inscripció registral",
@@ -349,7 +475,11 @@ const infraccions = [
     "reduced": 50,
     "page": 41,
     "note": "Si també manca l’etiqueta, el SCT indica denunciar només la manca d’inscripció.",
-    "keywords": "registre RNV inscripció registral"
+    "keywords": "registre RNV inscripció registral",
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Requisits tècnics · molt greu",
@@ -360,7 +490,11 @@ const infraccions = [
     "kind": "MG",
     "amount": 500,
     "reduced": 250,
-    "page": 41
+    "page": 41,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Requisits tècnics · greu",
@@ -371,7 +505,11 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": 41
+    "page": 41,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Requisits tècnics · lleu",
@@ -382,7 +520,11 @@ const infraccions = [
     "kind": "L",
     "amount": 80,
     "reduced": 40,
-    "page": 41
+    "page": 41,
+    "groups": [
+      1,
+      2
+    ]
   },
   {
     "title": "Assegurança del vehicle personal lleuger (VPL)",
@@ -395,7 +537,10 @@ const infraccions = [
     "reduced": 150,
     "page": 43,
     "note": "Segons el Comunicat SCT 7/2026, cal que disposi de certificat, inscripció i etiqueta.",
-    "keywords": "segur seguro pòlissa"
+    "keywords": "segur seguro pòlissa",
+    "groups": [
+      1
+    ]
   },
   {
     "title": "Assegurança del vehicle considerat de motor",
@@ -408,7 +553,11 @@ const infraccions = [
     "reduced": 400,
     "page": 43,
     "note": "Segons el Comunicat SCT 7/2026, per a un VMP considerat vehicle de motor, independentment del certificat o de la inscripció. També per a un vehicle no matriculable del grup 3 quan tingui la consideració de vehicle de motor.",
-    "keywords": "segur seguro pòlissa"
+    "keywords": "segur seguro pòlissa",
+    "groups": [
+      2,
+      3
+    ]
   },
   {
     "title": "Sentit contrari · doble sentit",
@@ -419,7 +568,7 @@ const infraccions = [
     "kind": "MG",
     "amount": 500,
     "reduced": 250,
-    "page": null,
+    "page": 11,
     "groups": [
       1,
       2,
@@ -437,7 +586,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 32,
     "groups": [
       1,
       2,
@@ -455,7 +604,7 @@ const infraccions = [
     "kind": "L",
     "amount": 80,
     "reduced": 40,
-    "page": null,
+    "page": 32,
     "groups": [
       1,
       2,
@@ -473,7 +622,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 32,
     "groups": [
       1,
       2,
@@ -491,7 +640,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 32,
     "groups": [
       1,
       2,
@@ -509,7 +658,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 32,
     "groups": [
       1,
       2,
@@ -527,7 +676,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 32,
     "groups": [
       1,
       2,
@@ -545,7 +694,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 32,
     "groups": [
       1,
       2,
@@ -563,7 +712,7 @@ const infraccions = [
     "kind": "MG",
     "amount": 500,
     "reduced": 250,
-    "page": null,
+    "page": 15,
     "groups": [
       1,
       2,
@@ -581,7 +730,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 20,
     "groups": [
       1,
       2,
@@ -599,7 +748,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 30,
     "groups": [
       1,
       2,
@@ -617,7 +766,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 30,
     "groups": [
       1,
       2,
@@ -635,7 +784,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 30,
     "groups": [
       1,
       2,
@@ -653,7 +802,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 15,
     "groups": [
       1,
       2,
@@ -671,7 +820,7 @@ const infraccions = [
     "kind": "G",
     "amount": 200,
     "reduced": 100,
-    "page": null,
+    "page": 15,
     "groups": [
       1,
       2,
@@ -679,5 +828,275 @@ const infraccions = [
       4
     ],
     "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Precaució amb altres usuaris",
+    "literal": "Conduir sense la precaució necessària davant la proximitat d'altres usuaris de la via",
+    "code": "17.1",
+    "law": "RGC",
+    "article": "17.1",
+    "kind": "L",
+    "amount": 80,
+    "reduced": 40,
+    "page": 10,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Càrrega inestable",
+    "literal": "Circular amb un vehicle amb una càrrega que pot comprometre l’estabilitat del vehicle a causa del seu condicionament",
+    "code": "14.1.b)",
+    "law": "RGC",
+    "article": "14.1.b)",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": 9,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Sentit contrari ordenat per l’autoritat",
+    "literal": "Circular per una via en sentit contrari a l'ordenat per l'Autoritat competent per raons de fluïdesa o seguretat del trànsit",
+    "code": "37.1",
+    "law": "RGC",
+    "article": "37.1",
+    "kind": "MG",
+    "amount": 500,
+    "reduced": 250,
+    "page": 13,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Prioritat dels vianants",
+    "literal": "No respectar la prioritat de pas dels vianants, en un pas degudament senyalitzat, en una vorera i en les demés zones de vianants.",
+    "code": "65.1.a)",
+    "law": "RGC",
+    "article": "65.1.a)",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": 17,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Prioritat dels ciclistes",
+    "literal": "No respectar la prioritat de pas dels ciclistes que circulen per un carril bici, pas per a ciclistes o voral degudament senyalitzats",
+    "code": "64.a)",
+    "law": "RGC",
+    "article": "64.a)",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": 17,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Prioritat en glorieta",
+    "literal": "Accedir a una glorieta sense cedir el pas a un vehicle que circula per la via circular, de manera que se'l força a maniobrar bruscament",
+    "code": "57.1.c)",
+    "law": "RGC",
+    "article": "57.1.c)",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": 16,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Obres · indicacions",
+    "literal": "No obeir les indicacions del personal destinat a la regulació del pas de vehicles en trams en obres",
+    "code": "60.5",
+    "law": "RGC",
+    "article": "60.5",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": 16,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Accident · perill",
+    "literal": "Detenir el vehicle de manera que crea un nou perill per a la circulació, en trobar-se implicat en un accident de circulació (indicar perill creat)",
+    "code": "129.2.a)",
+    "law": "RGC",
+    "article": "129.2.a)",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": 30,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Accident · col·laboració",
+    "literal": "No facilitar la identitat als agents de l’autoritat o no col·laborar amb els agents de l’autoritat, en trobar-se implicat en un accident de circulació",
+    "code": "129.2.b)",
+    "law": "RGC",
+    "article": "129.2.b)",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": 30,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Accident · seguretat",
+    "literal": "No esforçar-se a restablir o mantenir la seguretat de la circulació, en trobar-se implicat en un accident de circulació",
+    "code": "129.2.c)",
+    "law": "RGC",
+    "article": "129.2.c)",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": 30,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Accident · proves",
+    "literal": "Modificar l’estat de les coses i de les empremtes o altres proves que poden resultar útils per determinar responsabilitats, en trobar-se implicat en un accident de circulació",
+    "code": "129.2.c)",
+    "law": "RGC",
+    "article": "129.2.c)",
+    "kind": "L",
+    "amount": 80,
+    "reduced": 40,
+    "page": 30,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Accident · auxili",
+    "literal": "No prestar a les víctimes l’auxili que resulti més adequat o no demanar auxili sanitari per a les víctimes, en trobar-se implicat en un accident de circulació",
+    "code": "129.2.d)",
+    "law": "RGC",
+    "article": "129.2.d)",
+    "kind": "L",
+    "amount": 80,
+    "reduced": 40,
+    "page": 30,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Parada i estacionament prohibits",
+    "literal": "No obeir un senyal de parada i estacionament prohibit",
+    "code": "145.2-D",
+    "law": "RGC",
+    "article": "145.2-D",
+    "kind": "L",
+    "amount": 80,
+    "reduced": 40,
+    "page": 32,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Estacionament prohibit",
+    "literal": "No obeir un senyal d’estacionament prohibit",
+    "code": "145.2-D",
+    "law": "RGC",
+    "article": "145.2-D",
+    "kind": "L",
+    "amount": 80,
+    "reduced": 40,
+    "page": 32,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Separació mínima senyalitzada",
+    "literal": "No obeir un senyal de separació mínima",
+    "code": "145.2-D",
+    "law": "RGC",
+    "article": "145.2-D",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": 32,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable segons el fet i la categoria del vehicle. En VMP, sense detracció de punts."
   }
 ];
