@@ -112,6 +112,7 @@ function documents(index) {
     return;
   }
   const [clau, titol, opcions] = passosDocumentals[index];
+  if (clau === 'tecnica') { seleccionaDefectes(); return; }
   pregunta(clau, titol, () => documents(index + 1), '', opcions);
   if (clau === 'certificat') {
     const cercaDgt = boto('Cerca el model a la DGT', () => obreCercaDgt(cercaDgt));
@@ -120,6 +121,32 @@ function documents(index) {
   if (clau === 'tecnica') {
     assistent.insertBefore(guiaInfraccionsTecniques(), assistent.querySelector('button'));
   }
+}
+
+function seleccionaDefectes() {
+  assistent.replaceChildren(encapcalament('Altres infraccions tècniques'));
+  assistent.append(element('p','Marqueu només els defectes acreditats. Si no heu completat la inspecció, indiqueu-ho.'));
+  const defectes = [
+    ['lleu','Manca de dispositiu sonor'], ['lleu','Manca de sistema d’estabilització d’estacionament'],
+    ['greu','Rodes desgastades'], ['greu','Sistema d’il·luminació absent o avariat'],
+    ['molt greu','Manipulació del control de velocitat'], ['molt greu','Frens que no funcionen'],
+    ['molt greu','Modificació estructural amb afectació greu de la seguretat viària']
+  ];
+  const controls = defectes.map(([nivell, fet]) => {
+    const label = element('label'); label.style.display = 'block';
+    const input = element('input'); input.type = 'checkbox'; input.checked = (respostes.defectes || []).some(d => d[1] === fet);
+    label.append(input, document.createTextNode(' ' + fet + ' · ' + nivell)); assistent.append(label);
+    return {input,nivell,fet};
+  });
+  const pendent = element('input'); pendent.type = 'checkbox'; pendent.checked = respostes.tecnica === 'u';
+  const label = element('label'); label.style.display = 'block'; label.append(pendent,document.createTextNode(' Inspecció incompleta o altres defectes pendents de valorar')); assistent.append(label);
+  assistent.append(guiaInfraccionsTecniques(), boto('Continua', () => {
+    desaPas();
+    respostes.defectes = controls.filter(c => c.input.checked).map(c => [c.nivell,c.fet]);
+    respostes.tecnica = pendent.checked ? 'u' : '0';
+    resultatDocumental();
+  }));
+  afegeixReinici();
 }
 
 function guiaInfraccionsTecniques() {
@@ -153,7 +180,7 @@ function guiaInfraccionsTecniques() {
     const fila = element('tr');
     fila.append(
       element('td', exemple),
-      element('td', nivells[fitxa.kind] + ' · ' + euros(fitxa.amount)),
+      element('td', nivells[fitxa.kind] + ' · ' + (gravetat === 'lleu' ? '80/100 € · pendent de contrast' : euros(fitxa.amount))),
       element('td', mesura.potestativa ? mesura.text : 'La guia del SCT no la preveu per aquest fet per si sol.')
     );
     cos.append(fila);
@@ -199,6 +226,13 @@ function resultatDocumental() {
   const pendents = passosDocumentals.filter(([clau]) => r[clau] === 'u').map(([, titol]) => titol);
   if (pendents.length) avisos.push('Comprovacions pendents: ' + pendents.join(' '));
   if (['lleu', 'greu', 'molt greu'].includes(r.tecnica)) fets.push('Requisits tècnics · ' + r.tecnica);
+  if (r.defectes?.length) {
+    for (const nivell of new Set(r.defectes.map(d => d[0]))) {
+      fets.push(['Requisits tècnics · ' + nivell, r.defectes.filter(d => d[0] === nivell).map(d => d[1]).join('; ')]);
+    }
+    avisos.push('Observacions: ' + r.defectes.map(d => d[1]).join('; ') + '. Concreteu les circumstàncies i les proves. Valideu la concurrència de denúncies; no acumuleu automàticament imports.');
+  }
+  if (r.defectes?.some(d => d[0] === 'lleu')) avisos.push('Import lleu pendent de contrast: Comunicat SCT 7/2026 indica 80 €, mentre que les ponències indiquen 100 €. Verifiqueu el nomenclàtor vigent abans de tramitar.');
   if (Object.values(r).includes('u')) avisos.push('Hi ha requisits sense comprovar. El resultat és incomplet.');
   avisos.push('Criteri documental del SCT: titular inscrit o, si el VMP no consta inscrit, conductor.');
   avisos.push('Confirmeu la data exacta de comercialització i la tramitació quan coincideixin incompliments d’identificació.');
@@ -264,7 +298,8 @@ function resultat(titol, fets, avisos) {
     for (const fet of fets) {
       const [clau, etiqueta] = typeof fet === 'string' ? [fet, fet] : fet;
       const fitxa = infraccions.find(infraccio => infraccio.title === clau);
-      const cerca = boto(etiqueta + ' · ' + euros(fitxa.amount), () => {
+      const importText = clau === 'Requisits tècnics · lleu' ? 'Import pendent de contrast' : euros(fitxa.amount);
+      const cerca = boto(etiqueta + ' · ' + importText, () => {
         consulta.value = clau;
         mostraEina('cercador');
         consulta.focus();
@@ -427,7 +462,7 @@ function creaFitxa(fitxa, tipusVia) {
   targeta.append(element('h3', fitxa.title), element('p', fitxa.literal));
 
   const [competencia, butlleta] = tramitacio(fitxa, tipusVia);
-  const quantia = fitxa.amount === null ? 'Segons el barem d’alcoholèmia' : euros(fitxa.amount) + ' (' + euros(fitxa.reduced) + ' amb reducció)';
+  const quantia = fitxa.title === 'Requisits tècnics · lleu' ? 'Pendent de contrast: 80 € (Comunicat 7/2026) / 100 € (ponències SCT). Consulteu el nomenclàtor vigent.' : fitxa.amount === null ? 'Segons el barem d’alcoholèmia' : euros(fitxa.amount) + ' (' + euros(fitxa.reduced) + ' amb reducció)';
   const dades = [
     ['Referència del catàleg', fitxa.code],
     ['Norma i article', fitxa.law + ' · ' + fitxa.article],
