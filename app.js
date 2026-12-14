@@ -491,7 +491,7 @@ const via = document.querySelector('#via');
 const fitxes = document.querySelector('#fitxes');
 const recompte = document.querySelector('#recompte');
 const botonsEines = document.querySelectorAll('[data-eina]');
-const panells = [assistent, document.querySelector('#cercador'), document.querySelector('#documentacio'), document.querySelector('#consulta-operativa')];
+const panells = [assistent, document.querySelector('#cercador'), document.querySelector('#documentacio'), document.querySelector('#consulta-operativa'), document.querySelector('#esquema-rapid')];
 
 function mostraEina(id) {
   for (const panell of panells) panell.hidden = panell.id !== id;
