@@ -420,6 +420,7 @@ function resultat(titol, fets, avisos) {
       const importText = clau === 'Requisits tècnics · lleu' ? 'Fins a 100 € · SCT: 80 €' : euros(fitxa.amount);
       const cerca = boto(etiqueta + ' · ' + importText, () => {
         consulta.value = clau;
+        document.querySelector('#norma-infraccio').value='';
         mostraEina('cercador');
         consulta.focus();
       });
@@ -585,7 +586,7 @@ function creaFitxa(fitxa, tipusVia) {
   const quantia = fitxa.title === 'Requisits tècnics · lleu' ? 'Fins a 100 € (art. 80.1 LSV). Criteri del Comunicat SCT 7/2026: 80 € (40 € amb reducció). Confirmeu el codificat vigent.' : fitxa.amount === null ? 'Segons el barem d’alcoholèmia' : euros(fitxa.amount) + ' (' + euros(fitxa.reduced) + ' amb reducció)';
   const dades = [
     ['Referència del catàleg', fitxa.code],
-    ['Norma i article', fitxa.law + ' · ' + fitxa.article],
+    ['Norma i article', (fitxa.law==='Assegurança'?'AOV':fitxa.law) + ' · ' + fitxa.article],
     ['Import', quantia],
     ['Responsable', responsable(fitxa)],
     ['Competència sancionadora', competencia],
@@ -609,10 +610,12 @@ function creaFitxa(fitxa, tipusVia) {
 }
 
 function mostraInfraccions() {
+  const norma = document.querySelector('#norma-infraccio').value;
   const entrada = consulta.value.trim();
   const paraules = normalitza(entrada).split(' ').filter(Boolean);
   const esReferencia = /^\d[\d\p{L} .-]*$/u.test(entrada) && /[.-]/.test(entrada);
   const coincidencies = indexInfraccions.filter(({ fitxa, text }) => {
+    if(norma && fitxa.law !== norma) return false;
     if (esReferencia) {
       const referencia = paraules.join(' ');
       return [fitxa.code, fitxa.article].some(valor => (normalitza(valor) + ' ').startsWith(referencia + ' '));
@@ -629,6 +632,7 @@ for (const botoEina of botonsEines) {
 }
 consulta.addEventListener('input', mostraInfraccions);
 via.addEventListener('change', mostraInfraccions);
+document.querySelector('#norma-infraccio').addEventListener('change', mostraInfraccions);
 
 reinicia();
 
