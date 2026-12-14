@@ -1,6 +1,6 @@
-const CACHE = 'vmp-control-2026-12-14-visual-11';
+const CACHE = 'vmp-control-2026-12-14-visual-12';
 const FITXERS = [
-  './', './index.html', './estils.css', './infraccions.js', './app.js',
+  './', './index.html', './estils.css', './infraccions.js', './app.js?v=12',
   './Guia_VMP_visual_v6.pdf', './Guia_operativa_VMP_SCT_2026.pdf',
   './escut-vmp.png', './icona-32.png', './icona-180.png', './icona-192.png',
   './icona-512.png', './manifest.webmanifest', './certificats-dgt.js', './cercador-dgt.js', './consulta-operativa.js'
@@ -20,10 +20,10 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
   const resource = new URL(request.url);
-  resource.search = '';
+  if (request.mode === 'navigate') resource.search = '';
   event.respondWith(caches.open(CACHE).then(async cache => {
     if (request.mode === 'navigate' || /\.(js|css|html)$/.test(resource.pathname)) {
-      try { const fresh = await fetch(request, {cache:'no-cache'}); if (fresh.ok) { await cache.put(resource.href, fresh.clone()); return fresh; } } catch (_) {}
+      try { const fresh = await fetch(request, {cache:'no-cache'}); if (fresh.ok) { try { await cache.put(resource.href, fresh.clone()); } catch (_) {} return fresh; } } catch (_) {}
     }
     const saved = await cache.match(resource.href);
     return saved || fetch(request);
