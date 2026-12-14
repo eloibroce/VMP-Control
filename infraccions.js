@@ -409,5 +409,275 @@ const infraccions = [
     "page": 43,
     "note": "Segons el Comunicat SCT 7/2026, per a un VMP considerat vehicle de motor, independentment del certificat o de la inscripció. També per a un vehicle no matriculable del grup 3 quan tingui la consideració de vehicle de motor.",
     "keywords": "segur seguro pòlissa"
+  },
+  {
+    "title": "Sentit contrari · doble sentit",
+    "literal": "Circular per l'esquerra, en sentit contrari a l’estipulat, en una via de doble sentit de la circulació",
+    "code": "29.2",
+    "law": "RGC",
+    "article": "29.2",
+    "kind": "MG",
+    "amount": 500,
+    "reduced": 250,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Circulació prohibida",
+    "literal": "No obeir un senyal de circulació prohibida per a tota classe de vehicles",
+    "code": "145.2-B",
+    "law": "RGC",
+    "article": "145.2-B",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Entrada prohibida · R-101",
+    "literal": "No obeir un senyal d’entrada prohibida per a tota classe de vehicles",
+    "code": "145.2-B",
+    "law": "RGC",
+    "article": "145.2-B",
+    "kind": "L",
+    "amount": 80,
+    "reduced": 40,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Entrada prohibida a determinats vehicles",
+    "literal": "No obeir un senyal d’entrada prohibida per a determinats vehicles",
+    "code": "145.2-B",
+    "law": "RGC",
+    "article": "145.2-B",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Gir a la dreta prohibit",
+    "literal": "No obeir un senyal de gir a la dreta prohibit",
+    "code": "145.2-D",
+    "law": "RGC",
+    "article": "145.2-D",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Gir a l’esquerra prohibit",
+    "literal": "No obeir un senyal de gir a l’esquerra prohibit",
+    "code": "145.2-D",
+    "law": "RGC",
+    "article": "145.2-D",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Mitja volta prohibida",
+    "literal": "No obeir un senyal de mitja volta prohibida",
+    "code": "145.2-D",
+    "law": "RGC",
+    "article": "145.2-D",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Avançament prohibit",
+    "literal": "No obeir un senyal d’avançament prohibit",
+    "code": "145.2-D",
+    "law": "RGC",
+    "article": "145.2-D",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Curses no autoritzades",
+    "literal": "Participar en competicions i curses de vehicles no autoritzades.",
+    "code": "55.2",
+    "law": "RGC",
+    "article": "55.2",
+    "kind": "MG",
+    "amount": 500,
+    "reduced": 250,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Canvi de sentit amb perill",
+    "literal": "Efectuar el canvi de sentit de la marxa amb perill per als altres usuaris de la via (indicar el perill creat)",
+    "code": "78.1",
+    "law": "RGC",
+    "article": "78.1",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Accident · identitat",
+    "literal": "No facilitar la identitat a altres persones implicades en un accident de circulació",
+    "code": "129.2.f)",
+    "law": "RGC",
+    "article": "129.2.f)",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Accident · dades del vehicle",
+    "literal": "No facilitar les dades del vehicle a altres persones implicades en un accident de circulació",
+    "code": "129.2.g)",
+    "law": "RGC",
+    "article": "129.2.g)",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Accident · fugida",
+    "literal": "Fugir del lloc de l’accident, estant-hi implicat, sense facilitar les dades a la resta de persones implicades o als agents de l’autoritat (129.2.b RGC)",
+    "code": "129.2 b)",
+    "law": "RGC",
+    "article": "129.2 b)",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Prioritat en intersecció senyalitzada",
+    "literal": "No cedir el pas en una intersecció senyalitzada de manera que s’obliga a un altre vehicle a maniobrar bruscament",
+    "code": "56.1",
+    "law": "RGC",
+    "article": "56.1",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
+  },
+  {
+    "title": "Prioritat de la dreta",
+    "literal": "No cedir el pas a un vehicle que s’acosta per la dreta en una intersecció sense senyalitzar, de manera que se’l força a maniobrar bruscament",
+    "code": "57.1",
+    "law": "RGC",
+    "article": "57.1",
+    "kind": "G",
+    "amount": 200,
+    "reduced": 100,
+    "page": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Aplicable si concorren els elements del fet denunciat i la senyalització afecta el vehicle. En VMP, sense detracció de punts."
   }
 ];
