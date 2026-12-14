@@ -1,4 +1,4 @@
-const CACHE = 'vmp-control-2026-12-14-millores-operatives';
+const CACHE = 'vmp-control-2026-12-14-actualitzacio-2';
 const FITXERS = [
   './', './index.html', './estils.css', './infraccions.js', './app.js',
   './Guia_VMP_visual_v6.pdf', './Guia_operativa_VMP_SCT_2026.pdf',
@@ -7,7 +7,7 @@ const FITXERS = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FITXERS.map(fitxer => new Request(new URL(fitxer, self.registration.scope), { cache: 'reload' })))));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FITXERS.map(fitxer => new Request(new URL(fitxer, self.registration.scope), { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -22,6 +22,9 @@ self.addEventListener('fetch', event => {
   const resource = new URL(request.url);
   resource.search = '';
   event.respondWith(caches.open(CACHE).then(async cache => {
+    if (request.mode === 'navigate' || /\.(js|css|html)$/.test(resource.pathname)) {
+      try { const fresh = await fetch(request, {cache:'no-cache'}); if (fresh.ok) { await cache.put(resource.href, fresh.clone()); return fresh; } } catch (_) {}
+    }
     const saved = await cache.match(resource.href);
     return saved || fetch(request);
   }));
