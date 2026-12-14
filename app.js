@@ -350,7 +350,7 @@ function resultatDocumental() {
     }
     avisos.push('Observacions: ' + r.defectes.map(d => d[1]).join('; ') + '. Concreteu les circumstàncies i les proves. Valideu la concurrència de denúncies; no acumuleu automàticament imports.');
   }
-  if (r.defectes?.some(d => d[0] === 'lleu')) avisos.push('Art. 80.1 LSV: multa lleu de fins a 100 €. El Comunicat SCT 7/2026 concreta 80 € (40 € amb reducció); les ponències indiquen 100 €. Confirmeu el codificat vigent.');
+  if (r.defectes?.some(d => d[0] === 'lleu')) avisos.push('Art. 80.1 LSV: multa lleu de fins a 100 €. El Comunicat SCT 7/2026 concreta 80 € (40 € amb reducció). Confirmeu el codificat vigent.');
   if (Object.values(r).includes('u')) avisos.push('Hi ha requisits sense comprovar. El resultat és incomplet.');
   avisos.push('Criteri documental del SCT: titular inscrit o, si el VMP no consta inscrit, conductor.');
   avisos.push('Confirmeu la data exacta de comercialització i la tramitació quan coincideixin incompliments d’identificació.');
@@ -439,9 +439,9 @@ function resultat(titol, fets, avisos) {
   assistent.append(llista);
   const guia = element('details');
   guia.className = 'criteri';
-  guia.append(element('summary','Comprovacions abans de tramitar la denúncia'), element('p','Feu constar data, hora, lloc, fet concret, identificació del vehicle i de la persona responsable quan correspongui. Acrediteu massa i velocitat quan siguin determinants. Si no consta assegurança a la consulta, comproveu si hi ha una pòlissa vigent. No inclogueu dades personals en aquesta aplicació.'));
+  guia.append(element('summary','Comprovacions abans de tramitar la denúncia'), element('p','Feu constar data, hora, lloc, fet concret, identificació del vehicle i de la persona responsable quan correspongui. Acrediteu massa i velocitat quan siguin determinants. Si no consta assegurança a la consulta, comproveu si hi ha una pòlissa vigent.'));
   assistent.append(guia);
-  if(fets.length){const noResident=element('details');noResident.className='criteri';const avis=element('p','IMMOBILITZACIÓ OBLIGATÒRIA si la persona denunciada no acredita residència legal a Espanya i no diposita l’import provisional exigit (art. 87.5 LSV). En cas de menor, si no hi ha tutor que es faci càrrec del pagament, la ponència 3 SCT, diapositiva 9, indica immobilitzar.');avis.className='mesura mesura-obligatoria';noResident.append(element('summary','Persona denunciada no resident'),avis);assistent.append(noResident);}
+  if(fets.length){const noResident=element('details');noResident.className='criteri';const avis=element('p','IMMOBILITZACIÓ OBLIGATÒRIA si la persona denunciada no acredita residència legal a Espanya i no diposita l’import provisional exigit (art. 87.5 LSV). En cas de menor, comproveu si el representant legal pot constituir el dipòsit exigit.');avis.className='mesura mesura-obligatoria';noResident.append(element('summary','Persona denunciada no resident'),avis);assistent.append(noResident);}
   afegeixReinici();
   assistent.firstElementChild.focus();
 }
@@ -549,7 +549,7 @@ const mesuresPotestatives = new Map([
   ['Assegurança del vehicle personal lleuger (VPL)', mancaAsseguranca],
   ['Assegurança del vehicle considerat de motor', mancaAsseguranca],
   ['Autorització de circulació · vehicle no matriculable', mancaAutoritzacio],
-  ['Autorització de circulació · vehicle matriculable', mancaAutoritzacio + ' Criteri operatiu: no permeteu que continuï circulant irregularment. Valoreu la retirada si concorren els supòsits de l’art. 105 LSV. Ponència 1 SCT, diapositiva 37.'],
+  ['Autorització de circulació · vehicle matriculable', mancaAutoritzacio + ' Criteri operatiu: no permeteu que continuï circulant irregularment. Valoreu la retirada si concorren els supòsits de l’art. 105 LSV.'],
   ['Requisits tècnics · molt greu', 'Potestativa si la deficiència implica un risc especialment greu per a la seguretat viària (art. 104.1.b LSV).']
 ]);
 
@@ -582,7 +582,7 @@ function creaFitxa(fitxa, tipusVia) {
   targeta.append(element('h3', fitxa.title), element('p', fitxa.literal));
 
   const [competencia, butlleta] = tramitacio(fitxa, tipusVia);
-  const quantia = fitxa.title === 'Requisits tècnics · lleu' ? 'Fins a 100 € (art. 80.1 LSV). Criteri del Comunicat SCT 7/2026: 80 € (40 € amb reducció). Les ponències indiquen 100 €; confirmeu el codificat vigent.' : fitxa.amount === null ? 'Segons el barem d’alcoholèmia' : euros(fitxa.amount) + ' (' + euros(fitxa.reduced) + ' amb reducció)';
+  const quantia = fitxa.title === 'Requisits tècnics · lleu' ? 'Fins a 100 € (art. 80.1 LSV). Criteri del Comunicat SCT 7/2026: 80 € (40 € amb reducció). Confirmeu el codificat vigent.' : fitxa.amount === null ? 'Segons el barem d’alcoholèmia' : euros(fitxa.amount) + ' (' + euros(fitxa.reduced) + ' amb reducció)';
   const dades = [
     ['Referència del catàleg', fitxa.code],
     ['Norma i article', fitxa.law + ' · ' + fitxa.article],
