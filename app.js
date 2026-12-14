@@ -180,7 +180,7 @@ function guiaInfraccionsTecniques() {
     const fila = element('tr');
     fila.append(
       element('td', exemple),
-      element('td', nivells[fitxa.kind] + ' · ' + (gravetat === 'lleu' ? '80/100 € · pendent de contrast' : euros(fitxa.amount))),
+      element('td', nivells[fitxa.kind] + ' · ' + (gravetat === 'lleu' ? 'Fins a 100 € · SCT: 80 €' : euros(fitxa.amount))),
       element('td', mesura.potestativa ? mesura.text : 'La guia del SCT no la preveu per aquest fet per si sol.')
     );
     cos.append(fila);
@@ -232,7 +232,7 @@ function resultatDocumental() {
     }
     avisos.push('Observacions: ' + r.defectes.map(d => d[1]).join('; ') + '. Concreteu les circumstàncies i les proves. Valideu la concurrència de denúncies; no acumuleu automàticament imports.');
   }
-  if (r.defectes?.some(d => d[0] === 'lleu')) avisos.push('Import lleu pendent de contrast: Comunicat SCT 7/2026 indica 80 €, mentre que les ponències indiquen 100 €. Verifiqueu el nomenclàtor vigent abans de tramitar.');
+  if (r.defectes?.some(d => d[0] === 'lleu')) avisos.push('Art. 80.1 LSV: multa lleu de fins a 100 €. El Comunicat SCT 7/2026 concreta 80 € (40 € amb reducció); les ponències indiquen 100 €. Confirmeu el codificat vigent.');
   if (Object.values(r).includes('u')) avisos.push('Hi ha requisits sense comprovar. El resultat és incomplet.');
   avisos.push('Criteri documental del SCT: titular inscrit o, si el VMP no consta inscrit, conductor.');
   avisos.push('Confirmeu la data exacta de comercialització i la tramitació quan coincideixin incompliments d’identificació.');
@@ -298,7 +298,7 @@ function resultat(titol, fets, avisos) {
     for (const fet of fets) {
       const [clau, etiqueta] = typeof fet === 'string' ? [fet, fet] : fet;
       const fitxa = infraccions.find(infraccio => infraccio.title === clau);
-      const importText = clau === 'Requisits tècnics · lleu' ? 'Import pendent de contrast' : euros(fitxa.amount);
+      const importText = clau === 'Requisits tècnics · lleu' ? 'Fins a 100 € · SCT: 80 €' : euros(fitxa.amount);
       const cerca = boto(etiqueta + ' · ' + importText, () => {
         consulta.value = clau;
         mostraEina('cercador');
@@ -462,7 +462,7 @@ function creaFitxa(fitxa, tipusVia) {
   targeta.append(element('h3', fitxa.title), element('p', fitxa.literal));
 
   const [competencia, butlleta] = tramitacio(fitxa, tipusVia);
-  const quantia = fitxa.title === 'Requisits tècnics · lleu' ? 'Pendent de contrast: 80 € (Comunicat 7/2026) / 100 € (ponències SCT). Consulteu el nomenclàtor vigent.' : fitxa.amount === null ? 'Segons el barem d’alcoholèmia' : euros(fitxa.amount) + ' (' + euros(fitxa.reduced) + ' amb reducció)';
+  const quantia = fitxa.title === 'Requisits tècnics · lleu' ? 'Fins a 100 € (art. 80.1 LSV). Criteri del Comunicat SCT 7/2026: 80 € (40 € amb reducció). Les ponències indiquen 100 €; confirmeu el codificat vigent.' : fitxa.amount === null ? 'Segons el barem d’alcoholèmia' : euros(fitxa.amount) + ' (' + euros(fitxa.reduced) + ' amb reducció)';
   const dades = [
     ['Referència del catàleg', fitxa.code],
     ['Norma i article', fitxa.law + ' · ' + fitxa.article],
