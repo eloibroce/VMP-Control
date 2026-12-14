@@ -113,11 +113,12 @@ function pregunta(clau, titol, seguent, ajuda, opcions = respostesBasiques) {
   const pas=element('p','COMPROVACIÓ '+(historialAssistent.length+1)); pas.className='pas-visual'; assistent.prepend(pas);
   for (const [valor, etiqueta] of opcions) {
     const resposta=boto(etiqueta, () => {
+      for(const b of assistent.querySelectorAll('.resposta-visual')){const triat=b===resposta;b.classList.toggle('resposta-triada',triat);b.setAttribute('aria-pressed',String(triat));}
       desaPas();
       respostes[clau] = valor;
       if (typeof seguent === 'function') seguent(valor);
       else seguent[valor]();
-    }); resposta.classList.add('resposta-visual'); resposta.dataset.valor=valor; assistent.append(resposta);
+    }); resposta.classList.add('resposta-visual'); resposta.dataset.valor=valor; resposta.setAttribute('aria-pressed','false'); assistent.append(resposta);
   }
   afegeixReinici();
   if (haviaFocus) assistent.querySelector('h2')?.focus();
@@ -440,6 +441,7 @@ function resultat(titol, fets, avisos) {
   guia.className = 'criteri';
   guia.append(element('summary','Comprovacions abans de tramitar la denúncia'), element('p','Feu constar data, hora, lloc, fet concret, identificació del vehicle i de la persona responsable quan correspongui. Acrediteu massa i velocitat quan siguin determinants. Si no consta assegurança a la consulta, comproveu si hi ha una pòlissa vigent. No inclogueu dades personals en aquesta aplicació.'));
   assistent.append(guia);
+  if(fets.length){const noResident=element('details');noResident.className='criteri';const avis=element('p','IMMOBILITZACIÓ OBLIGATÒRIA si la persona denunciada no acredita residència legal a Espanya i no diposita l’import provisional exigit (art. 87.5 LSV). En cas de menor, si no hi ha tutor que es faci càrrec del pagament, la ponència 3 SCT, diapositiva 9, indica immobilitzar.');avis.className='mesura mesura-obligatoria';noResident.append(element('summary','Persona denunciada no resident'),avis);assistent.append(noResident);}
   afegeixReinici();
   assistent.firstElementChild.focus();
 }
@@ -547,7 +549,7 @@ const mesuresPotestatives = new Map([
   ['Assegurança del vehicle personal lleuger (VPL)', mancaAsseguranca],
   ['Assegurança del vehicle considerat de motor', mancaAsseguranca],
   ['Autorització de circulació · vehicle no matriculable', mancaAutoritzacio],
-  ['Autorització de circulació · vehicle matriculable', mancaAutoritzacio],
+  ['Autorització de circulació · vehicle matriculable', mancaAutoritzacio + ' Criteri operatiu: no permeteu que continuï circulant irregularment. Valoreu la retirada si concorren els supòsits de l’art. 105 LSV. Ponència 1 SCT, diapositiva 37.'],
   ['Requisits tècnics · molt greu', 'Potestativa si la deficiència implica un risc especialment greu per a la seguretat viària (art. 104.1.b LSV).']
 ]);
 
@@ -570,7 +572,7 @@ function immobilitzacio(fitxa) {
 function textMesura(text) {
   const avis = element('p');
   avis.className = 'mesura';
-  avis.append(element('strong', 'Immobilització. '), document.createTextNode(text));
+  avis.append(element('strong', text.startsWith('Potestativa')?'IMMOBILITZACIÓ POTESTATIVA. ':'Immobilització. '), document.createTextNode(text));
   return avis;
 }
 
