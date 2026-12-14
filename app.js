@@ -15,23 +15,51 @@ function portadaVisual() {
   const hero=element('div'); hero.className='portada-control';
   hero.append(element('h3','Inicia una intervenció'),element('p','Control guiat, pas a pas, amb ajudes visuals.'),dibuixVehicle('patinet'),boto('INICIA EL CONTROL →',()=>{desaPas();iniciVisual();})); assistent.append(hero);
   const eines=element('div'); eines.className='portada-eines';
-  for(const [nom,id,desc] of [['Cercador d’infraccions','cercador','Articles, imports i codificats'],['Consulta operativa','consulta-operativa','Resol dubtes durant el servei'],['Guia i normativa','documentacio','Documents i fonts oficials'],['Identificació visual','visual','Tipus de vehicles']]) {
+  for(const [nom,id,desc] of [['Cercador d’infraccions','cercador','Articles, imports i codificats'],['Consulta operativa','consulta-operativa','Resol dubtes durant el servei'],['Guia i normativa','documentacio','Documents i fonts oficials'],['Identificació del vehicle','visual','Marca o característiques']]) {
     const b=boto(nom,()=>{if(id==='visual'){desaPas();iniciVisual();}else mostraEina(id);}); b.append(element('small',desc)); eines.append(b);
   } assistent.append(eines);
 }
 
 function iniciVisual() {
-  assistent.replaceChildren(encapcalament('Identificació visual del vehicle'), element('p','Trieu el vehicle que més s’hi assembla. La imatge no determina la classificació jurídica.'));
-  const graella=element('div'); graella.className='vehicles-visuals';
-  for(const [tipus,nom] of [['patinet','Patinet elèctric'],['gran','Patinet de grans prestacions'],['bici','Bicicleta elèctrica'],['seient','Altres vehicles elèctrics']]) {
-    const b=boto(nom,()=>{desaPas(); tipus==='bici'?comprovaEpac():identificaVmp();}); b.prepend(dibuixVehicle(tipus)); graella.append(b);
+  assistent.replaceChildren(encapcalament('Com vols identificar el vehicle?'));
+  const opcions=element('div'); opcions.className='portada-eines';
+  for(const [nom,desc,accio] of [['Cerca per marca','Models i versions certificats per la DGT',cercaMarcaControl],['Identificació per característiques','Pedals, seient, velocitat i massa',identificaTecnicament]]) {
+    const b=boto(nom,()=>{desaPas();accio();}); b.append(element('small',desc)); opcions.append(b);
   }
-  assistent.append(graella);
-  assistent.append(boto('Torna a l’inici', reinicia));
-  assistent.append(boto('Bicicleta elèctrica o dubte sobre el pedaleig assistit', () => {
-    desaPas();
-    comprovaEpac();
-  }));
+  assistent.append(opcions); afegeixReinici();
+}
+function cercaMarcaControl() {
+  assistent.replaceChildren(encapcalament('Cerca de VMP certificats'),element('p','Selecciona la marca. Es mostraran tots els models i versions del llistat DGT disponible (29/11/2026).'));
+  const entrada=element('input'); entrada.type='search'; entrada.placeholder='Escriu la marca…'; entrada.setAttribute('aria-label','Marca del vehicle');
+  const llista=element('div'); llista.className='llista-models';
+  const marques=[...new Set(certificatsDgt.map(f=>f[0]))].sort((a,b)=>a.localeCompare(b,'ca'));
+  function distancia(a,b){let v=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=v[0];v[0]=i;for(let j=1;j<=b.length;j++){let t=v[j];v[j]=Math.min(v[j]+1,v[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}return v[b.length];}
+  function mostra(){const q=normalitza(entrada.value);let matches=marques.filter(m=>normalitza(m).includes(q));if(!matches.length&&q.length>=3)matches=marques.filter(m=>distancia(normalitza(m),q)<=2);llista.replaceChildren(...matches.map(m=>boto(m,()=>{desaPas();mostraModelsMarca(m);})));if(!matches.length)llista.append(element('p','No hi ha coincidències. Prova una altra grafia.'));}
+  entrada.addEventListener('input',mostra); assistent.append(entrada,llista,boto('No trobo la marca · Identificació tècnica',()=>{desaPas();identificaTecnicament();})); mostra(); afegeixReinici();
+}
+function mostraModelsMarca(marca) {
+  assistent.replaceChildren(encapcalament('Models de '+marca),element('p','Selecciona la versió exacta i contrasta el certificat amb el vehicle.'));
+  const llista=element('div');llista.className='llista-models';
+  for(const fila of certificatsDgt.filter(f=>f[0]===marca)){const b=boto(fila[1],()=>{desaPas();confirmaModel(fila);});b.append(element('small','Certificat '+fila[2]+' · '+fila[3]));llista.append(b);}
+  assistent.append(llista,boto('No trobo el model · Identificació tècnica',()=>{desaPas();identificaTecnicament();}));afegeixReinici();
+}
+function confirmaModel(fila){
+  pregunta('modelConfirmat','Coincideixen el model, la versió i el certificat amb el vehicle?',{
+    s:()=>pregunta('manipulacio','Hi ha indicis de manipulació que afectin la classificació?',{s:identificaTecnicament,n:()=>{respostes.vmp='s';respostes.certificat='s';massa();},u:identificaTecnicament},'Comprova el limitador de velocitat, el motor i les modificacions estructurals.'),
+    n:identificaTecnicament,u:identificaTecnicament
+  },fila.join(' · ')+' — El llistat no acredita la inscripció individual ni l’assegurança.');
+}
+function identificaTecnicament(){
+  pregunta('pedals','Té pedals funcionals?',{s:comprovaEpac,n:comprovaSeient,u:()=>classificacioPendent('si té pedals funcionals')},'Comprova si els pedals permeten propulsar el vehicle.');
+}
+function comprovaSeient(){
+  pregunta('seient','Té seient o selló?',{s:()=>pregunta('autoequilibri','És autoequilibrat?',{s:comprovaPropulsio,n:()=>{respostes.vmp='n';verificaReglament();},u:()=>classificacioPendent('si és autoequilibrat')}),n:comprovaPropulsio,u:()=>classificacioPendent('si té seient')});
+}
+function comprovaPropulsio(){
+  pregunta('electric','La propulsió és exclusivament elèctrica?',{s:()=>pregunta('places','Està dissenyat per a una sola plaça?',{s:comprovaRang,n:()=>{respostes.vmp='n';verificaReglament();},u:()=>classificacioPendent('el nombre de places')}),n:()=>{respostes.vmp='n';verificaReglament();},u:()=>classificacioPendent('el tipus de propulsió')});
+}
+function comprovaRang(){
+  pregunta('rang','Quina velocitat màxima de disseny té?',v=>{if(v==='u'){classificacioPendent('la velocitat de disseny');return;}if(v==='baix'||v==='alt'){respostes.vmp='n';verificaReglament();return;}identificaVmp();},'Contrasta la documentació del fabricant i les modificacions acreditades.',[['baix','Inferior a 6 km/h'],['lent','De 6 a 14 km/h'],['mitja','Més de 14 i fins a 25 km/h'],['alt','Superior a 25 km/h'],['u','Desconeguda']]);
 }
 
 function dibuixVehicle(tipus) {
@@ -66,7 +94,7 @@ function ajudaVisual(clau) {
 function comprovaEpac() {
   pregunta('epac', 'És una bicicleta de pedaleig assistit (EPAC)?', {
     s: () => resultat('Bicicleta EPAC', [], ['La bicicleta EPAC queda fora dels quatre grups d’aquest assistent. Consulteu el cercador per a infraccions de circulació aplicables a bicicletes.']),
-    n: identificaVmp,
+    n: comprovaSeient,
     u: () => classificacioPendent('si compleix els requisits d’una bicicleta EPAC')
   }, 'Fins a 250 W nominals continus. L’assistència disminueix progressivament i es talla abans d’arribar a 25 km/h o quan es deixa de pedalejar.');
 }
@@ -121,7 +149,7 @@ function verificaReglament() {
 function massa() {
   const vmp = respostes.vmp === 's';
   pregunta('massa', 'La massa en ordre de marxa supera els 25 kg?', {
-    s: () => pregunta('velocitat', 'La velocitat de fabricació supera els 14 km/h?', {
+    s: () => vmp && ['lent','mitja'].includes(respostes.rang) ? grup(respostes.rang==='mitja'?2:1,respostes.rang==='mitja') : pregunta('velocitat', 'La velocitat de fabricació supera els 14 km/h?', {
       s: () => grup(vmp ? 2 : 3, true),
       n: () => grup(vmp ? 1 : 3, false),
       u: () => classificacioPendent('si la velocitat de fabricació supera els 14 km/h')
@@ -164,6 +192,7 @@ function documents(index) {
     return;
   }
   const [clau, titol, opcions] = passosDocumentals[index];
+  if ((clau==='certificat'||clau==='antic'||clau==='termini') && respostes.certificat==='s') { documents(index+1); return; }
   if (clau === 'tecnica') { seleccionaDefectes(); return; }
   pregunta(clau, titol, () => documents(index + 1), '', opcions);
   if (clau === 'certificat') {
