@@ -76,7 +76,7 @@ function massa() {
     }),
     n: () => grup(vmp ? 1 : 3, false),
     u: () => classificacioPendent('si la massa en ordre de marxa supera els 25 kg')
-  }, 'A ATEX, consulteu «Massa servei (kg) (G)». Si el vehicle no està inscrit, acrediteu-ne el pes.');
+  }, 'A ATEX, consulteu «Massa servei (kg) (G)». Un valor de zero o absent no acredita que la massa sigui igual o inferior a 25 kg. Si el vehicle no està inscrit, acrediteu-ne el pes amb documentació fiable.');
 }
 
 function grup(numero, motor) {
@@ -236,7 +236,21 @@ function matriculable() {
 }
 
 function classificacioPendent(dada) {
-  resultat('Classificació pendent', [], ['Falta verificar ' + dada + ' abans de determinar les possibles infraccions.']);
+  const r = respostes;
+  const candidats = r.vmp === 's' ? [1, 2] : r.vmp === 'n' ? (r.ue === 'n' ? [3] : [3, 4]) : [1, 2, 3, 4];
+  const noms = {1:'Grup 1 · VPL',2:'Grup 2 · VMP considerat vehicle de motor',3:'Grup 3 · No matriculable',4:'Grup 4 · Matriculable'};
+  resultat('Classificació provisional', [], ['Falta verificar ' + dada + '.', 'No es pot proposar cap denúncia definitiva basada en una classificació no acreditada.']);
+  const bloc = element('div');
+  bloc.append(element('h3', 'Possibles classificacions i comprovacions condicionals'));
+  if (r.epac === 'u' || r.vmp !== 's' && r.vmp !== 'n') bloc.append(element('p','No es descarta una bicicleta EPAC o un altre vehicle fora dels quatre grups.'));
+  for (const n of candidats) {
+    const fitxa = element('article');
+    fitxa.className = 'fitxa';
+    fitxa.append(element('h3', noms[n]), element('p', n === 1 ? 'Comproveu certificat, registre, etiqueta M i assegurança segons els requisits aplicables.' : n === 2 ? 'Comproveu massa, velocitat, assegurança i documentació.' : n === 3 ? 'Comproveu l’exclusió del Reglament UE, autorització i llindars de l’assegurança.' : 'Comproveu categoria, homologació, matrícula, assegurança i permís de conducció.'));
+    fitxa.append(boto('Consultar infraccions relacionades', () => { consulta.value = n <= 2 ? 'certificat' : 'autorització'; mostraEina('cercador'); consulta.focus(); }));
+    bloc.append(fitxa);
+  }
+  assistent.insertBefore(bloc, assistent.querySelector('hr'));
 }
 
 const avisMenors = 'Comproveu si la persona responsable de la infracció és menor de 18 anys. Si ho és, feu constar a la butlleta les dades identificatives del pare o mare, tutor, acollidor o guardador legal o de fet que correspongui. Respon solidàriament de la multa segons l’ordre previst a l’art. 82.1.b LSV. Utilitzeu el camp d’observacions si així ho indica el vostre circuit de tramitació.';
@@ -269,6 +283,10 @@ function resultat(titol, fets, avisos) {
   const llista = element('ul');
   avisos.forEach(avis => llista.append(element('li', avis)));
   assistent.append(llista);
+  const guia = element('details');
+  guia.className = 'criteri';
+  guia.append(element('summary','Comprovacions abans de tramitar la denúncia'), element('p','Feu constar data, hora, lloc, fet concret, identificació del vehicle i de la persona responsable quan correspongui. Acrediteu massa i velocitat quan siguin determinants. Si no consta assegurança a la consulta, comproveu si hi ha una pòlissa vigent. No inclogueu dades personals en aquesta aplicació.'));
+  assistent.append(guia);
   afegeixReinici();
   assistent.firstElementChild.focus();
 }
@@ -338,7 +356,7 @@ const nivells = { L: 'Lleu', G: 'Greu', MG: 'Molt greu' };
 const euros = (quantia) => new Intl.NumberFormat('ca-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(quantia);
 
 function tramitacio(fitxa, tipusVia = via.value) {
-  if (fitxa.law === 'RGV' || fitxa.law === 'Assegurança') {
+  if (['RGV', 'RGCond', 'Assegurança'].includes(fitxa.law)) {
     return ['Servei Català de Trànsit', 'Circuit SCT. Confirmeu el model o canal de denúncia del cos.'];
   }
   if (tipusVia === 'urbana') {
