@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="estils.css">
   <script defer src="infraccions.js"></script>
-  <script defer src="app.js?v=17"></script>
+  <script defer src="app.js?v=18"></script>
   <script defer src="certificats-dgt.js"></script>
   <script defer src="cercador-dgt.js"></script>
   <script defer src="consulta-operativa.js"></script>
@@ -27,7 +27,7 @@
     </div>
   </header>
   <main class="contenidor">
-    <p class="versio-visible">Versió visual 17 · 14/12/2026</p>
+    <p class="versio-visible">Versió visual 18 · 14/12/2026</p>
     <nav aria-label="Eines">
       <button type="button" aria-pressed="true" aria-controls="app" data-eina="app">Assistent</button>
       <button type="button" aria-pressed="false" aria-controls="cercador" data-eina="cercador">Cercador d’infraccions</button>
@@ -39,8 +39,8 @@
       <h2 id="titol-cercador">Cercador d’infraccions</h2>
       <div class="criteri"><strong>Consulta directa</strong><p>Les infraccions de circulació es poden consultar independentment del control documental. Comproveu la categoria real del vehicle.</p></div><label for="tipus-infraccio">Tipus d’infracció</label><select id="tipus-infraccio"><option value="">Totes les infraccions</option><option value="documental">Documentals</option><option value="tecnica">Tècniques</option><option value="circulacio">De circulació</option></select><label for="consulta">Cerca per fet, article o referència del catàleg</label>
       <input id="consulta" type="search" placeholder="Ex. mòbil, casc, 18.2 o 22.B.2" autocomplete="off">
-      <label for="norma-infraccio">Normativa infringida</label><select id="norma-infraccio"><option value="">Totes les normes</option><option value="RGC">RGC · Circulació</option><option value="RGV">RGV · Vehicles</option><option value="Assegurança">AOV · Assegurança obligatòria</option><option value="TRLSV">LSV · Seguretat viària</option></select>
-      <label for="via">Tipus de via</label>
+      <label for="norma-infraccio">Normativa infringida</label><select id="norma-infraccio"><option value="">Totes les normes</option><option value="RGC">RGC · Circulació</option><option value="RGV">RGV · Vehicles</option><option value="Assegurança">AOV · Assegurança obligatòria</option><option value="RGCond">RGCond · Conductors</option><option value="TRLSV">LSV · Seguretat viària</option></select>
+      <label for="grup-infraccio">Categoria del vehicle</label><select id="grup-infraccio"><option value="">Tots els grups</option><option value="1">Grup 1 · VPL</option><option value="2">Grup 2 · VMP de motor (AOV)</option><option value="3">Grup 3 · No matriculable</option><option value="4">Grup 4 · Matriculable</option></select><label for="via">Tipus de via</label>
       <select id="via">
         <option value="">Sense especificar</option>
         <option value="urbana">Via urbana municipal</option>
