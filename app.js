@@ -150,6 +150,26 @@ function verificaReglament() {
     element('p', 'Verifiqueu la categoria i l’homologació amb la fitxa tècnica o el certificat de conformitat (CoC), si es disposa d’algun d’aquests documents.')
   );
   assistent.insertBefore(criteris, assistent.querySelector('button'));
+  const guia=element('section');guia.className='ajuda-visual';
+  guia.append(element('h3','Referència visual de vehicles'));
+  const graella=element('div');graella.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px';
+  const exemples=[
+    ['Joguina / patinet infantil','Fora del Reglament si és una joguina o no té motor.','Kids scooter.webp','Eimanam · CC0'],
+    ['VMP','Exclòs si compleix la definició de VMP.','Elektrische-tretroller.jpg','Ubahnverleih · CC0'],
+    ['Bicicleta EPAC','Exclosa: assistència al pedaleig, fins a 250 W i tall abans de 25 km/h.',null,null],
+    ['Cicle de motor L1e-A','Inclòs si compleix els criteris de la categoria: assistència al pedaleig, fins a 25 km/h i fins a 1 kW.',null,null],
+    ['Ciclomotor L1e-B','Inclòs si compleix els criteris de la categoria.','Moscow, Soco TC 1.9kW electric moped June 2022.jpg','Retired electrician · CC0'],
+    ['Sense cobertura legal','Si no compleix la definició de VMP ni disposa de cobertura legal per circular. No es determina per l’aspecte.',null,null]
+  ];
+  for(const [nom,desc,fitxer,credit] of exemples){
+    const fitxa=element('div');fitxa.style.cssText='border:1px solid #aab8c5;border-radius:10px;padding:10px';
+    fitxa.append(element('strong',nom));
+    if(fitxer){const img=element('img');img.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(fitxer)+'?width=320';img.alt=nom+' — exemple orientatiu';img.style.cssText='width:100%;height:125px;object-fit:contain;display:block;margin:8px 0';img.addEventListener('error',()=>{img.hidden=true;});const font=element('a',credit);font.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(fitxer);font.target='_blank';font.rel='noopener';fitxa.append(img,font);}
+    fitxa.append(element('p',desc));graella.append(fitxa);
+  }
+  guia.append(graella,element('p','Exemples orientatius inspirats en l’esquema de la Universitat de La Rioja. Les fotografies no acrediten la categoria ni l’homologació. Hi ha altres categories L i exclusions de l’article 2.2.'));
+  assistent.insertBefore(guia,criteris);
+
 }
 
 function massa() {
