@@ -653,3 +653,5 @@ reinicia();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Memòria cau fora de línia no disponible.', error));
 }
+
+document.querySelector('#imprimeix-esquema').addEventListener('click',()=>window.print());
