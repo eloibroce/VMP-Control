@@ -109,7 +109,7 @@ function pregunta(clau, titol, seguent, ajuda, opcions = respostesBasiques) {
   const haviaFocus = assistent.contains(document.activeElement);
   assistent.replaceChildren(encapcalament(titol));
   if (ajuda) assistent.append(element('p', ajuda));
-  const visual=['asseguranca','massa','vmp','matricula'].includes(clau)?null:ajudaVisual(clau); if(visual) assistent.append(visual);
+  const visual=['asseguranca','massa','vmp','matricula','registre'].includes(clau)?null:ajudaVisual(clau); if(visual) assistent.append(visual);
   const pas=element('p','COMPROVACIÓ '+(historialAssistent.length+1)); pas.className='pas-visual'; assistent.prepend(pas);
   for (const [valor, etiqueta] of opcions) {
     const resposta=boto(etiqueta, () => {
