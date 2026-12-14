@@ -9,6 +9,8 @@ const assegurancaVpl = infraccions.find(fitxa => fitxa.title === 'Assegurança d
 const assegurancaMotor = infraccions.find(fitxa => fitxa.title === 'Assegurança del vehicle considerat de motor');
 const fitxesTecniques = infraccions.filter(fitxa => fitxa.title.startsWith('Requisits tècnics'));
 const temesOperatius = [
+  { id: 'classificacio', termes: /\b(vpl|25 kg|14 km|massa|peso|clasificacion|classificacio)\b/, titol: 'Classificació i massa', text: ['En un VMP, fins a 25 kg inclosos correspon al grup 1. Si supera els 25 kg, comproveu si supera els 14 km/h de disseny: en aquest cas correspon al grup 2 a efectes de l’assegurança. No extrapoleu aquesta classificació al dret penal.','A ATEX, consulteu la massa servei (G). Un valor absent o zero no acredita el pes.'], fonts: [guiaSct], fitxes: [] },
+  { id: 'tramitacio', termes: /\b(competencia|tramitacio|tramitacion|butlleta|boletin|conveni|convenio)\b/, titol: 'Competència i tramitació', text: ['RGV, RGCond i assegurança: circuit SCT. RGC: SCT en vies interurbanes i travesseres; en via urbana, ajuntament amb caràcter general, tenint en compte els convenis.','Descriviu el fet concret i les dades tècniques acreditades. No modifiqueu una butlleta ja lliurada: seguiu el procediment de rectificació del cos.'], fonts: [lsv, guiaSct], fitxes: [] },
   {
     id: 'asseguranca',
     termes: /\b(asseguranc[ae]s?|seguros?|polisses?|polizas?)\b/,
@@ -22,12 +24,12 @@ const temesOperatius = [
     fitxes: [assegurancaVpl, assegurancaMotor]
   },
   {
-    termes: /\b(incompliments? tecnics?|infraccions? tecniques?|requisits? tecnics?|infracciones? tecnicas?|deficiencias? tecnicas?|manipulat|manipulado|modificacio estructural|pota de cabra|caballete|timbre|ruedas|rodes)\b/,
+    termes: /\b(incompliments? tecnics?|infraccions? tecniques?|requisits? tecnics?|infracciones? tecnicas?|deficiencias? tecnicas?|frens|frenos|manipulat|manipulado|modificacio estructural|pota de cabra|caballete|timbre|ruedas|rodes)\b/,
     id: 'tecnica',
     titol: 'Deficiències tècniques',
     text: [
       'El SCT dona com a exemples la manca de dispositiu sonor o de pota de cabra (lleu), les deficiències de l’enllumenat o les rodes (greu) i la manipulació per augmentar la velocitat o la modificació estructural amb afectació greu de la seguretat viària (molt greu).',
-      'Documenteu el defecte i el risc concret. L’art. 104.1.b LSV preveu la immobilització potestativa quan la deficiència suposa un risc especialment greu per a la seguretat viària.'
+      'Art. 80.1 LSV: lleus fins a 100 €, greus 200 €, molt greus 500 €. El Comunicat SCT 7/2026 concreta 80 € per als defectes lleus; confirmeu el codificat vigent. Documenteu el defecte i el risc concret. L’art. 104.1.b LSV preveu la immobilització potestativa quan la deficiència suposa un risc especialment greu per a la seguretat viària.'
     ],
     fonts: [guiaSct, lsv],
     fitxes: fitxesTecniques
