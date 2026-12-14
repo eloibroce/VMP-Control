@@ -422,6 +422,7 @@ function resultat(titol, fets, avisos) {
         consulta.value = clau;
         document.querySelector('#norma-infraccio').value='';
         document.querySelector('#tipus-infraccio').value='';
+        document.querySelector('#grup-infraccio').value='';
         mostraEina('cercador');
         consulta.focus();
       });
@@ -623,6 +624,8 @@ function mostraInfraccions() {
   const esReferencia = /^\d[\d\p{L} .-]*$/u.test(entrada) && /[.-]/.test(entrada);
   const coincidencies = indexInfraccions.filter(({ fitxa, text }) => {
     if(norma && fitxa.law !== norma) return false;
+    const grup = document.querySelector('#grup-infraccio').value;
+    if(grup && fitxa.groups && !fitxa.groups.includes(Number(grup))) return false;
     const tipus = document.querySelector('#tipus-infraccio').value;
     if(tipus && tipusInfraccio(fitxa)!==tipus) return false;
     if (esReferencia) {
@@ -640,6 +643,7 @@ for (const botoEina of botonsEines) {
   botoEina.addEventListener('click', () => mostraEina(botoEina.dataset.eina));
 }
 consulta.addEventListener('input', mostraInfraccions);
+document.querySelector('#grup-infraccio').addEventListener('change', mostraInfraccions);
 document.querySelector('#tipus-infraccio').addEventListener('change', mostraInfraccions);
 via.addEventListener('change', mostraInfraccions);
 document.querySelector('#norma-infraccio').addEventListener('change', mostraInfraccions);
