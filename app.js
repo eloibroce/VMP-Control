@@ -87,6 +87,13 @@ function ajudaVisual(clau) {
   const [titol,info,tipus]=dades[clau], bloc=element('aside'); bloc.className='ajuda-visual';
   bloc.append(element('h3',titol));
   if(tipus!=='patinet') {const esquema=element('div'); esquema.className='esquema-dada'; esquema.append(element('small','ESQUEMA ORIENTATIU · NO OFICIAL'),element('strong',({massa:'Massa servei (kg) (G)',velocitat:'Velocitat màxima de disseny',certificat:'Marca · Model · Núm. certificat',placa:'Marca · Model · Núm. sèrie · Certificat',etiqueta:'Etiqueta identificativa M',registre:'Registre Nacional de Vehicles',asseguranca:'Pòlissa · Vigència',data:'Data acreditada'})[tipus]));bloc.append(esquema);}
+  if(['placa','etiqueta','certificat'].includes(clau)){
+    const etiqueta=clau==='etiqueta';
+    const img=element('img');img.src='https://www.boe.es/datos/imagenes/disp/2026/27/2140_16574430_'+(etiqueta?'2':'5')+'.png';img.alt=etiqueta?'Mostra oficial de l’etiqueta M':'Model oficial de placa de marcatge';img.style.cssText='display:block;max-width:100%;max-height:240px;object-fit:contain;margin:12px auto;background:white;border-radius:8px';
+    const font=element('a','Font: BOE · RD 52/2026 (mostra oficial)');font.href='https://www.boe.es/eli/es/rd/2026/01/28/52';font.target='_blank';font.rel='noopener';
+    bloc.replaceChildren(element('h3',titol),img,font);
+    img.addEventListener('error',()=>{img.hidden=true;});
+  }
   bloc.append(element('p',info));return bloc;
 }
 
