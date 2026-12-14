@@ -152,7 +152,7 @@ const respostesRapides = {
   tecnica: [temesOperatius.find(tema => tema.id === 'tecnica')]
 };
 for (const exemple of document.querySelectorAll('#exemples-operatius [data-consulta]')) {
-  exemple.addEventListener('click', () => enviaPreguntaOperativa(exemple.textContent, respostesRapides[exemple.dataset.consulta]));
+  exemple.addEventListener('click', () => enviaPreguntaOperativa(exemple.textContent, respostesRapides[exemple.dataset.consulta] || (temesOperatius.some(t=>t.id===exemple.dataset.consulta) ? temesOperatius.filter(t=>t.id===exemple.dataset.consulta) : undefined)));
 }
 document.querySelector('#reinicia-operativa').addEventListener('click', () => {
   conversaOperativa.replaceChildren();
