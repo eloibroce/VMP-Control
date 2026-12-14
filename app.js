@@ -53,7 +53,7 @@ function identificaTecnicament(){
   pregunta('pedals','Té pedals funcionals?',{s:comprovaEpac,n:comprovaSeient,u:()=>classificacioPendent('si té pedals funcionals')},'Comprova si els pedals permeten propulsar el vehicle.');
 }
 function comprovaSeient(){
-  pregunta('seient','Té seient o selló?',{s:()=>pregunta('autoequilibri','És autoequilibrat?',{s:comprovaPropulsio,n:()=>{respostes.vmp='n';verificaReglament();},u:()=>classificacioPendent('si és autoequilibrat')}),n:comprovaPropulsio,u:()=>classificacioPendent('si té seient')});
+  pregunta('seient','Té seient?',{s:()=>pregunta('autoequilibri','És autoequilibrat?',{s:comprovaPropulsio,n:()=>{respostes.vmp='n';verificaReglament();},u:()=>classificacioPendent('si és autoequilibrat')}),n:comprovaPropulsio,u:()=>classificacioPendent('si té seient')});
 }
 function comprovaPropulsio(){
   pregunta('electric','La propulsió és exclusivament elèctrica?',{s:()=>pregunta('places','Està dissenyat per a una sola plaça?',{s:comprovaRang,n:()=>{respostes.vmp='n';verificaReglament();},u:()=>classificacioPendent('el nombre de places')}),n:()=>{respostes.vmp='n';verificaReglament();},u:()=>classificacioPendent('el tipus de propulsió')});
@@ -72,8 +72,8 @@ function ajudaVisual(clau) {
   const dades={
     vmp:['Identifica les característiques','Una plaça, motor elèctric, velocitat de disseny i tipus de seient. Contrasta la fitxa del fabricant.','patinet'],
     massa:['On trobar la massa','ATEX → Massa servei (kg) (G). Si no hi ha dada o és zero, consulta documentació fiable del fabricant.','massa'],
-    velocitat:['On trobar la velocitat','Fitxa tècnica o documentació del fabricant: velocitat màxima de disseny, no la velocitat instantània.','velocitat'],
-    rapidesa:['On trobar la velocitat','Contrasta la velocitat màxima de disseny amb documentació fiable.','velocitat'],
+    velocitat:['On trobar la velocitat','Consulta la fitxa tècnica o la documentació del fabricant. El velocímetre o pantalla del vehicle pot aportar indicis, però la velocitat indicada no acredita per si sola la velocitat màxima de disseny.','velocitat'],
+    rapidesa:['On trobar la velocitat','Consulta la documentació del fabricant. El velocímetre pot aportar indicis, però no acredita per si sol la velocitat màxima de disseny.','velocitat'],
     certificat:['Com comprovar el certificat','Contrasta marca, model, versió i número de certificat al llistat DGT.','certificat'],
     placa:['On buscar la placa','Revisa bastidor i plataforma. La ubicació varia segons el fabricant. Contrasta el número de sèrie i certificat.','placa'],
     etiqueta:['Com identificar l’etiqueta','Comprova l’etiqueta M vinculada al registre. No és la placa del fabricant.','etiqueta'],
@@ -86,7 +86,7 @@ function ajudaVisual(clau) {
   if(!dades[clau])return null;
   const [titol,info,tipus]=dades[clau], bloc=element('aside'); bloc.className='ajuda-visual';
   bloc.append(element('h3',titol));
-  if(tipus!=='patinet') {const esquema=element('div'); esquema.className='esquema-dada'; esquema.append(element('small','ESQUEMA ORIENTATIU · NO OFICIAL'),element('strong',({massa:'Massa servei (kg) (G)',velocitat:'Velocitat màxima de disseny',certificat:'Marca · Model · Núm. certificat',placa:'Marca · Model · Núm. sèrie · Certificat',etiqueta:'Etiqueta identificativa M',registre:'Registre Nacional de Vehicles',asseguranca:'Pòlissa · Vigència',data:'Data acreditada'})[tipus]));bloc.append(esquema);}
+  if(!['patinet','velocitat'].includes(tipus)) {const esquema=element('div'); esquema.className='esquema-dada'; esquema.append(element('small','ESQUEMA ORIENTATIU · NO OFICIAL'),element('strong',({massa:'Massa servei (kg) (G)',velocitat:'Velocitat màxima de disseny',certificat:'Marca · Model · Núm. certificat',placa:'Marca · Model · Núm. sèrie · Certificat',etiqueta:'Etiqueta identificativa M',registre:'Registre Nacional de Vehicles',asseguranca:'Pòlissa · Vigència',data:'Data acreditada'})[tipus]));bloc.append(esquema);}
   if(['placa','etiqueta','certificat'].includes(clau)){
     const etiqueta=clau==='etiqueta';
     const img=element('img');img.src='https://www.boe.es/datos/imagenes/disp/2026/27/2140_16574430_'+(etiqueta?'2':'5')+'.png';img.alt=etiqueta?'Mostra oficial de l’etiqueta M':'Model oficial de placa de marcatge';img.style.cssText='display:block;max-width:100%;max-height:240px;object-fit:contain;margin:12px auto;background:white;border-radius:8px';
