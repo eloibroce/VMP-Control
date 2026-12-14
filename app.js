@@ -421,6 +421,7 @@ function resultat(titol, fets, avisos) {
       const cerca = boto(etiqueta + ' · ' + importText, () => {
         consulta.value = clau;
         document.querySelector('#norma-infraccio').value='';
+        document.querySelector('#tipus-infraccio').value='';
         mostraEina('cercador');
         consulta.focus();
       });
@@ -577,6 +578,11 @@ function textMesura(text) {
   return avis;
 }
 
+function tipusInfraccio(fitxa) {
+  if(fitxa.title.startsWith('Requisits tècnics')) return 'tecnica';
+  if(['RGV','Assegurança','RGCond'].includes(fitxa.law)) return 'documental';
+  return 'circulacio';
+}
 function creaFitxa(fitxa, tipusVia) {
   const targeta = element('article');
   targeta.className = 'fitxa';
@@ -586,6 +592,7 @@ function creaFitxa(fitxa, tipusVia) {
   const quantia = fitxa.title === 'Requisits tècnics · lleu' ? 'Fins a 100 € (art. 80.1 LSV). Criteri del Comunicat SCT 7/2026: 80 € (40 € amb reducció). Confirmeu el codificat vigent.' : fitxa.amount === null ? 'Segons el barem d’alcoholèmia' : euros(fitxa.amount) + ' (' + euros(fitxa.reduced) + ' amb reducció)';
   const dades = [
     ['Referència del catàleg', fitxa.code],
+    ['Aplicabilitat', fitxa.groups ? 'Grups '+fitxa.groups.join(', ')+' · segons el supòsit concret' : 'Comproveu la categoria i el fet literal'],
     ['Norma i article', (fitxa.law==='Assegurança'?'AOV':fitxa.law) + ' · ' + fitxa.article],
     ['Import', quantia],
     ['Responsable', responsable(fitxa)],
@@ -603,7 +610,7 @@ function creaFitxa(fitxa, tipusVia) {
   if (fitxa.note) targeta.append(element('p', fitxa.note));
   const mesura = immobilitzacio(fitxa);
   if (mesura) targeta.append(textMesura(mesura.text));
-  const font = element('p', 'Catàleg d’infraccions SCT · 01/10/2026 · pàg. ' + fitxa.page);
+  const font = element('p', 'Catàleg d’infraccions SCT · 01/10/2026 · pàg. ' + (fitxa.page ?? 'article '+fitxa.code));
   font.className = 'referencia';
   targeta.append(font);
   return targeta;
@@ -616,6 +623,8 @@ function mostraInfraccions() {
   const esReferencia = /^\d[\d\p{L} .-]*$/u.test(entrada) && /[.-]/.test(entrada);
   const coincidencies = indexInfraccions.filter(({ fitxa, text }) => {
     if(norma && fitxa.law !== norma) return false;
+    const tipus = document.querySelector('#tipus-infraccio').value;
+    if(tipus && tipusInfraccio(fitxa)!==tipus) return false;
     if (esReferencia) {
       const referencia = paraules.join(' ');
       return [fitxa.code, fitxa.article].some(valor => (normalitza(valor) + ' ').startsWith(referencia + ' '));
@@ -631,6 +640,7 @@ for (const botoEina of botonsEines) {
   botoEina.addEventListener('click', () => mostraEina(botoEina.dataset.eina));
 }
 consulta.addEventListener('input', mostraInfraccions);
+document.querySelector('#tipus-infraccio').addEventListener('change', mostraInfraccions);
 via.addEventListener('change', mostraInfraccions);
 document.querySelector('#norma-infraccio').addEventListener('change', mostraInfraccions);
 
