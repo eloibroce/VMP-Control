@@ -204,7 +204,7 @@ function documents(index) {
   if (clau==='asseguranca' && respostes.grup===1 && !['certificat','registre','etiqueta'].every(k=>respostes[k]==='s')) {delete respostes.asseguranca;documents(index+1);return;}
   if (clau==='etiqueta' && respostes.registre==='n') {delete respostes.etiqueta;documents(index+1);return;}
   if (clau === 'tecnica') { seleccionaDefectes(); return; }
-  pregunta(clau, titol, () => documents(index + 1), clau==='certificat'?'Contrasta marca, model, versió i certificat. No trobar el model al llistat no acredita la manca de certificació: comprova si hi ha certificació individual.':'', opcions);
+  pregunta(clau, titol, () => documents(index + 1), clau==='registre'?'Consulta ATEX o el certificat d’inscripció de la DGT i contrasta el número de sèrie. Si porta etiqueta M, verifica que correspon al vehicle. No portar l’etiqueta M no significa que no estigui inscrit. Si no ho pots acreditar, selecciona Sense comprovar.':clau==='certificat'?'Contrasta marca, model, versió i certificat. No trobar el model al llistat no acredita la manca de certificació: comprova si hi ha certificació individual.':'', opcions);
   if (clau === 'certificat') {
     const cercaDgt = boto('Cerca el model a la DGT', () => obreCercaDgt(cercaDgt));
     assistent.insertBefore(cercaDgt, assistent.querySelector('hr'));
