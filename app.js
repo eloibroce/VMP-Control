@@ -161,7 +161,13 @@ function verificaReglament() {
     ['Ciclomotor L1e-B','Inclòs si compleix els criteris de la categoria.','Moscow, Soco TC 1.9kW electric moped June 2022.jpg','Retired electrician · CC0'],
     ['Sense cobertura legal','Si no compleix la definició de VMP ni disposa de cobertura legal per circular. No es determina per l’aspecte.',null,null]
   ];
-  for(const [nom,desc,fitxer,credit] of exemples){
+  const ambSeient=respostes.seient==='s';
+  const senseSeient=respostes.seient==='n';
+  const visibles=exemples.filter(([nom])=>ambSeient?!['Joguina / patinet infantil','VMP'].includes(nom):senseSeient?!['Bicicleta EPAC','Cicle de motor L1e-A','Ciclomotor L1e-B'].includes(nom):true);
+  if(ambSeient)guia.append(element('p','Has indicat que el vehicle té seient. Es mostren referències compatibles amb aquesta resposta. Comprova les exclusions i el punt R: tenir seient no implica estar inclòs en el Reglament.'));
+  if(senseSeient)guia.append(element('p','Has indicat que el vehicle no té seient. L’article 2.2.j exclou els vehicles sense cap plaça de seient.'));
+  graella.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
+  for(const [nom,desc,fitxer,credit] of visibles){
     const fitxa=element('div');fitxa.style.cssText='border:1px solid #aab8c5;border-radius:10px;padding:10px';
     fitxa.append(element('strong',nom));
     if(fitxer){const img=element('img');img.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(fitxer)+'?width=320';img.alt=nom+' — exemple orientatiu';img.style.cssText='width:100%;height:125px;object-fit:contain;display:block;margin:8px 0';img.addEventListener('error',()=>{img.hidden=true;});const font=element('a',credit);font.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(fitxer);font.target='_blank';font.rel='noopener';fitxa.append(img,font);}
