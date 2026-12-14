@@ -13,7 +13,7 @@ function portadaVisual() {
   assistent.replaceChildren(encapcalament('Què necessites consultar?'));
   const intro=element('p','Assistència en servei · Identifica el vehicle i comprova les possibles infraccions.'); assistent.append(intro);
   const hero=element('div'); hero.className='portada-control';
-  hero.append(element('h3','Inicia una intervenció'),element('p','Control guiat, pas a pas, amb ajudes visuals.'),dibuixVehicle('patinet'),boto('INICIA EL CONTROL →',()=>{desaPas();iniciVisual();})); assistent.append(hero);
+  hero.append(element('h3','Inicia una intervenció'),element('p','Control guiat, pas a pas, amb ajudes visuals.'),boto('INICIA EL CONTROL →',()=>{desaPas();iniciVisual();})); assistent.append(hero);
   const eines=element('div'); eines.className='portada-eines';
   for(const [nom,id,desc] of [['Cercador d’infraccions','cercador','Articles, imports i codificats'],['Consulta operativa','consulta-operativa','Resol dubtes durant el servei'],['Guia i normativa','documentacio','Documents i fonts oficials'],['Identificació del vehicle','visual','Marca o característiques']]) {
     const b=boto(nom,()=>{if(id==='visual'){desaPas();iniciVisual();}else mostraEina(id);}); b.append(element('small',desc)); eines.append(b);
@@ -86,8 +86,7 @@ function ajudaVisual(clau) {
   if(!dades[clau])return null;
   const [titol,info,tipus]=dades[clau], bloc=element('aside'); bloc.className='ajuda-visual';
   bloc.append(element('h3',titol));
-  if(tipus==='patinet')bloc.append(dibuixVehicle(tipus));
-  else {const esquema=element('div'); esquema.className='esquema-dada'; esquema.append(element('small','ESQUEMA ORIENTATIU · NO OFICIAL'),element('strong',({massa:'Massa servei (kg) (G)',velocitat:'Velocitat màxima de disseny',certificat:'Marca · Model · Núm. certificat',placa:'Marca · Model · Núm. sèrie · Certificat',etiqueta:'Etiqueta identificativa M',registre:'Registre Nacional de Vehicles',asseguranca:'Pòlissa · Vigència',data:'Data acreditada'})[tipus]));bloc.append(esquema);}
+  if(tipus!=='patinet') {const esquema=element('div'); esquema.className='esquema-dada'; esquema.append(element('small','ESQUEMA ORIENTATIU · NO OFICIAL'),element('strong',({massa:'Massa servei (kg) (G)',velocitat:'Velocitat màxima de disseny',certificat:'Marca · Model · Núm. certificat',placa:'Marca · Model · Núm. sèrie · Certificat',etiqueta:'Etiqueta identificativa M',registre:'Registre Nacional de Vehicles',asseguranca:'Pòlissa · Vigència',data:'Data acreditada'})[tipus]));bloc.append(esquema);}
   bloc.append(element('p',info));return bloc;
 }
 
@@ -103,7 +102,7 @@ function pregunta(clau, titol, seguent, ajuda, opcions = respostesBasiques) {
   const haviaFocus = assistent.contains(document.activeElement);
   assistent.replaceChildren(encapcalament(titol));
   if (ajuda) assistent.append(element('p', ajuda));
-  const visual=ajudaVisual(clau); if(visual) assistent.append(visual);
+  const visual=clau==='asseguranca'?null:ajudaVisual(clau); if(visual) assistent.append(visual);
   const pas=element('p','COMPROVACIÓ '+(historialAssistent.length+1)); pas.className='pas-visual'; assistent.prepend(pas);
   for (const [valor, etiqueta] of opcions) {
     const resposta=boto(etiqueta, () => {
@@ -114,7 +113,7 @@ function pregunta(clau, titol, seguent, ajuda, opcions = respostesBasiques) {
     }); resposta.classList.add('resposta-visual'); resposta.dataset.valor=valor; assistent.append(resposta);
   }
   afegeixReinici();
-  if (haviaFocus) assistent.firstElementChild.focus();
+  if (haviaFocus) assistent.querySelector('h2')?.focus();
 }
 
 function identificaVmp() {
@@ -161,6 +160,7 @@ function massa() {
 
 function grup(numero, motor) {
   respostes.grup = numero;
+  if(numero!==3){documents(0);return;}
   pregunta('asseguranca', 'Té l’assegurança obligatòria en vigor?', () => {
     if (numero === 3) {
       const fets = ['Autorització de circulació · vehicle no matriculable'];
@@ -175,12 +175,13 @@ function grup(numero, motor) {
 }
 
 const passosDocumentals = [
-  ['certificat', 'Disposa del certificat de circulació?'],
+  ['registre', 'Està inscrit al Registre Nacional de Vehicles?'],
+  ['certificat', 'El VMP està certificat?'],
   ['antic', 'Es va comercialitzar abans del 22/01/2024?'],
   ['termini', 'La data de la intervenció és el 23/01/2027 o posterior?'],
-  ['registre', 'Està inscrit al Registre Nacional de Vehicles?'],
   ['placa', 'Disposa de la placa de marcatge del fabricant?'],
   ['etiqueta', 'Exhibeix l’etiqueta identificativa M?'],
+  ['asseguranca', 'Té l’assegurança obligatòria en vigor?'],
   ['tecnica', 'Comproveu altres infraccions tècniques', [
     ['0', 'Cap incompliment'], ['lleu', 'Lleu acreditat'], ['greu', 'Greu acreditat'], ['molt greu', 'Molt greu acreditat'], ['u', 'Sense comprovar']
   ]]
@@ -193,8 +194,10 @@ function documents(index) {
   }
   const [clau, titol, opcions] = passosDocumentals[index];
   if ((clau==='certificat'||clau==='antic'||clau==='termini') && respostes.certificat==='s') { documents(index+1); return; }
+  if (clau==='asseguranca' && respostes.grup===1 && !['certificat','registre','etiqueta'].every(k=>respostes[k]==='s')) {delete respostes.asseguranca;documents(index+1);return;}
+  if (clau==='etiqueta' && respostes.registre==='n') {delete respostes.etiqueta;documents(index+1);return;}
   if (clau === 'tecnica') { seleccionaDefectes(); return; }
-  pregunta(clau, titol, () => documents(index + 1), '', opcions);
+  pregunta(clau, titol, () => documents(index + 1), clau==='certificat'?'Contrasta marca, model, versió i certificat. No trobar el model al llistat no acredita la manca de certificació: comprova si hi ha certificació individual.':'', opcions);
   if (clau === 'certificat') {
     const cercaDgt = boto('Cerca el model a la DGT', () => obreCercaDgt(cercaDgt));
     assistent.insertBefore(cercaDgt, assistent.querySelector('hr'));
@@ -327,6 +330,7 @@ function motiuAsseguranca(r, motor) {
   if (r.asseguranca === 's') return 'Assegurança: consta en vigor.';
   if (r.asseguranca === 'u') return 'Assegurança: pendent de confirmar si hi ha una pòlissa en vigor.';
   if (motor) {
+    if(r.asseguranca!=='n')return 'Assegurança: no comprovada.';
     return 'Assegurança: consta que no està en vigor i el vehicle es considera de motor a aquests efectes. El certificat i la inscripció no condicionen aquesta denúncia.';
   }
   const requisits = [['certificat', 'certificat de circulació'], ['registre', 'inscripció al registre'], ['etiqueta', 'etiqueta identificativa']];
@@ -334,7 +338,7 @@ function motiuAsseguranca(r, motor) {
   const pendents = requisits.filter(([clau]) => r[clau] === 'u').map(([, nom]) => nom);
   if (absents.length) return 'Assegurança: no es proposa la denúncia perquè al VPL li manca ' + absents.join(', ') + '.';
   if (pendents.length) return 'Assegurança: abans de determinar si es pot denunciar, falta comprovar ' + pendents.join(', ') + '.';
-  return 'Assegurança: consta que no està en vigor i el VPL disposa de certificat, inscripció i etiqueta.';
+  return r.asseguranca==='n'?'Assegurança: consta que no està en vigor i el VPL disposa de certificat, inscripció i etiqueta.':'Assegurança: no comprovada.';
 }
 
 function matriculable() {
