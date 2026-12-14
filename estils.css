@@ -93,3 +93,17 @@ a { color: var(--enllac); }
 .llista-models{display:grid;gap:8px;max-height:55vh;overflow:auto;margin:14px 0;padding:3px} #app .llista-models button{margin:0;text-align:left;min-height:48px;font-weight:650} .llista-models small{display:block;color:var(--suau);font-weight:400;margin-top:4px}
 
 .resposta-visual.resposta-triada{background:#ffcf42!important;color:#142c49!important;outline:2px solid #142c49;outline-offset:-2px;font-weight:700}.resposta-triada::after{content:' ✓';float:right}.mesura-obligatoria{border-left:4px solid #b84141!important}
+
+/* Adaptació responsive v19 */
+main, section, .fitxa, nav, .portada-eines, .portada-control { min-width:0; }
+section, .fitxa { overflow-wrap:anywhere; }
+input, select, button { max-width:100%; min-width:0; }
+img, svg { max-width:100%; }
+img { height:auto; }
+nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.portada-control { grid-template-columns:minmax(0,1fr); }
+.portada-eines button { margin:0!important; width:100%; }
+@media(max-width:600px){nav{grid-template-columns:repeat(2,minmax(0,1fr))} .contenidor{padding-inline:12px} .portada-control{grid-template-columns:minmax(0,1fr)} nav button{padding:8px;overflow-wrap:anywhere} }
+@media(max-width:360px){.portada-eines{grid-template-columns:1fr} section{padding:12px} }
+@media(min-width:768px) and (max-width:1199px){.contenidor{max-width:100%;padding-inline:24px}}
+@media(pointer:coarse){button,select,input:not([type=checkbox]){min-height:48px} }
