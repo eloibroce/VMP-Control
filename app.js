@@ -6,11 +6,49 @@ const historialAssistent = [];
 function reinicia() {
   respostes = {};
   historialAssistent.length = 0;
-  identificaVmp();
+  iniciVisual();
+}
+
+function iniciVisual() {
+  assistent.replaceChildren(encapcalament('Identificació visual del vehicle'), element('p','Trieu el vehicle que més s’hi assembla. La imatge no determina la classificació jurídica.'));
+  const graella=element('div'); graella.className='vehicles-visuals';
+  for(const [tipus,nom] of [['patinet','Patinet elèctric'],['gran','Patinet de grans prestacions'],['bici','Bicicleta elèctrica'],['seient','Altres vehicles elèctrics']]) {
+    const b=boto(nom,()=>{desaPas(); tipus==='bici'?comprovaEpac():identificaVmp();}); b.prepend(dibuixVehicle(tipus)); graella.append(b);
+  }
+  assistent.append(graella);
   assistent.append(boto('Bicicleta elèctrica o dubte sobre el pedaleig assistit', () => {
     desaPas();
     comprovaEpac();
   }));
+}
+
+function dibuixVehicle(tipus) {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 240 130'); svg.setAttribute('aria-hidden','true'); svg.classList.add('vehicle-dibuix');
+  const bici=tipus==='bici', gran=tipus==='gran', seient=tipus==='seient';
+  svg.innerHTML='<g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="99" r="'+(bici?27:gran?20:15)+'"/><circle cx="191" cy="99" r="'+(bici?27:gran?20:15)+'"/>'+ (bici?'<path d="M48 99 L90 48 L125 99 L48 99 M90 48 L166 48 L125 99 L191 99 L166 48 L157 29 L178 29 M77 44 H102"/><rect x="108" y="58" width="37" height="12" rx="4" transform="rotate(32 108 58)"/>':'<path d="M48 99 L65 87 H166 L191 99 L170 26 H195 M170 26 L164 15 H185"/><path stroke-width="'+(gran?12:7)+'" d="M65 87 H166"/>'+(seient?'<path d="M104 87 V51 H76 M76 48 H119" stroke-width="9"/>':''))+'</g>'; return svg;
+}
+function ajudaVisual(clau) {
+  const dades={
+    vmp:['Identifica les característiques','Una plaça, motor elèctric, velocitat de disseny i tipus de seient. Contrasta la fitxa del fabricant.','patinet'],
+    massa:['On trobar la massa','ATEX → Massa servei (kg) (G). Si no hi ha dada o és zero, consulta documentació fiable del fabricant.','massa'],
+    velocitat:['On trobar la velocitat','Fitxa tècnica o documentació del fabricant: velocitat màxima de disseny, no la velocitat instantània.','velocitat'],
+    rapidesa:['On trobar la velocitat','Contrasta la velocitat màxima de disseny amb documentació fiable.','velocitat'],
+    certificat:['Com comprovar el certificat','Contrasta marca, model, versió i número de certificat al llistat DGT.','certificat'],
+    placa:['On buscar la placa','Revisa bastidor i plataforma. La ubicació varia segons el fabricant. Contrasta el número de sèrie i certificat.','placa'],
+    etiqueta:['Com identificar l’etiqueta','Comprova l’etiqueta M vinculada al registre. No és la placa del fabricant.','etiqueta'],
+    registre:['Com comprovar el registre','Consulta el Registre Nacional de Vehicles mitjançant els sistemes habilitats.','registre'],
+    asseguranca:['Com comprovar l’assegurança','Consulta les bases habilitades i contrasta la pòlissa i la vigència si escau.','asseguranca'],
+    antic:['Com acreditar la data','Consulta factura o documentació fiable de comercialització; no confonguis fabricació amb comercialització.','data'],
+    termini:['Data de la intervenció','Comprova si és el 23/01/2027 o posterior.','data'],
+    matricula:['Com comprovar la matriculació','Contrasta matrícula, documentació i registre.','registre']
+  };
+  if(!dades[clau])return null;
+  const [titol,info,tipus]=dades[clau], bloc=element('aside'); bloc.className='ajuda-visual';
+  bloc.append(element('h3',titol));
+  if(tipus==='patinet')bloc.append(dibuixVehicle(tipus));
+  else {const esquema=element('div'); esquema.className='esquema-dada'; esquema.append(element('small','ESQUEMA ORIENTATIU · NO OFICIAL'),element('strong',({massa:'Massa servei (kg) (G)',velocitat:'Velocitat màxima de disseny',certificat:'Marca · Model · Núm. certificat',placa:'Marca · Model · Núm. sèrie · Certificat',etiqueta:'Etiqueta identificativa M',registre:'Registre Nacional de Vehicles',asseguranca:'Pòlissa · Vigència',data:'Data acreditada'})[tipus]));bloc.append(esquema);}
+  bloc.append(element('p',info));return bloc;
 }
 
 function comprovaEpac() {
@@ -25,13 +63,15 @@ function pregunta(clau, titol, seguent, ajuda, opcions = respostesBasiques) {
   const haviaFocus = assistent.contains(document.activeElement);
   assistent.replaceChildren(encapcalament(titol));
   if (ajuda) assistent.append(element('p', ajuda));
+  const visual=ajudaVisual(clau); if(visual) assistent.append(visual);
+  const pas=element('p','COMPROVACIÓ '+(historialAssistent.length+1)); pas.className='pas-visual'; assistent.prepend(pas);
   for (const [valor, etiqueta] of opcions) {
-    assistent.append(boto(etiqueta, () => {
+    const resposta=boto(etiqueta, () => {
       desaPas();
       respostes[clau] = valor;
       if (typeof seguent === 'function') seguent(valor);
       else seguent[valor]();
-    }));
+    }); resposta.classList.add('resposta-visual'); resposta.dataset.valor=valor; assistent.append(resposta);
   }
   afegeixReinici();
   if (haviaFocus) assistent.firstElementChild.focus();
