@@ -1,6 +1,6 @@
-const CACHE = 'vmp-control-2026-12-14-visual-24';
+const CACHE = 'vmp-control-2026-12-14-visual-25';
 const FITXERS = [
-  './', './index.html', './estils.css?v=24', './infraccions.js', './app.js?v=24',
+  './', './index.html', './estils.css?v=24', './infraccions.js', './app.js?v=25',
   './Guia_VMP_visual_v6.pdf', './Guia_operativa_VMP_SCT_2026.pdf',
   './escut-vmp.png', './icona-32.png', './icona-180.png', './icona-192.png',
   './icona-512.png', './manifest.webmanifest', './certificats-dgt.js', './cercador-dgt.js', './consulta-operativa.js?v=22'
